@@ -1,0 +1,5 @@
+# Chặn truy cập trực tiếp vào thư mục mã nguồn; mọi thứ đi qua index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(configs|models|controllers|routes|views|database|document)(/|$) - [F,L]
+</IfModule>
