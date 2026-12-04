@@ -4,40 +4,14 @@ class User extends BaseModel
 {
     protected $table = 'users';
     protected $fillable = [
-        'user_code', 'role_id', 'full_name', 'email', 'phone', 'password_hash', 'avatar_url',
+        'user_code', 'role_id', 'full_name', 'email', 'phone', 'password', 'avatar_url',
         'plan_id', 'status', 'note', 'marketing_opt_in', 'signup_provider', 'created_at', 'last_login_at',
     ];
 
-    // ---------- Mật khẩu: định dạng pbkdf2_sha256$iterations$salt$hash (khớp dữ liệu mẫu) ----------
-    public static function hashPassword(string $password): string
-    {
-        $salt = bin2hex(random_bytes(8));
-        $hash = hash_pbkdf2('sha256', $password, $salt, PASSWORD_ITERATIONS, 64);   // 64 ký tự hex
-        return sprintf('pbkdf2_sha256$%d$%s$%s', PASSWORD_ITERATIONS, $salt, $hash);
-    }
-
+    // ---------- Mật khẩu: lưu dạng thường (plain text), chỉ nên dùng cho demo/bài tập ----------
     public static function verifyPassword(string $password, string $stored): bool
     {
-        $parts = explode('$', $stored);
-        if (count($parts) !== 4 || $parts[0] !== 'pbkdf2_sha256') {
-            return false;
-        }
-        [, $iterations, $salt, $expected] = $parts;
-
-        // Salt có thể được dùng nguyên chuỗi (kiểu Django) hoặc là bytes giải mã từ hex
-        $candidates = [$salt];
-        $bin = @hex2bin($salt);
-        if ($bin !== false && $bin !== '') {
-            $candidates[] = $bin;
-        }
-
-        foreach ($candidates as $s) {
-            $calc = hash_pbkdf2('sha256', $password, $s, (int) $iterations, strlen($expected));
-            if (hash_equals($expected, $calc)) {
-                return true;
-            }
-        }
-        return false;
+        return hash_equals($stored, $password);
     }
 
     // ---------- Truy vấn ----------
@@ -100,7 +74,7 @@ class User extends BaseModel
                 'full_name'        => $d['full_name'],
                 'email'            => $d['email'],
                 'phone'            => $d['phone'] ?? null,
-                'password_hash'    => self::hashPassword($d['password']),
+                'password'         => $d['password'],
                 'plan_id'          => $role === 'candidate' ? 1 : null,   // 1 = FREE
                 'status'           => $role === 'candidate' ? 'active' : 'unverified',
                 'note'             => $role === 'recruiter' ? 'Chờ duyệt GPKD' : null,
@@ -177,3 +151,4 @@ class User extends BaseModel
         );
     }
 }
+

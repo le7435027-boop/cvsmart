@@ -65,7 +65,7 @@ CREATE TABLE `users` (
   `full_name` VARCHAR(255) NOT NULL,
   `email` VARCHAR(100) NOT NULL UNIQUE,
   `phone` VARCHAR(255),
-  `password_hash` VARCHAR(255) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
   `avatar_url` VARCHAR(255),
   `plan_id` INT,
   `status` VARCHAR(50) NOT NULL DEFAULT 'active' CHECK (status IN ('active','locked','unverified')),
@@ -224,17 +224,6 @@ CREATE TABLE `cv_educations` (
   `start_year` INT,
   `end_year` INT,
   FOREIGN KEY (`cv_id`) REFERENCES `cvs`(`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `cover_letters` (
-  `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `user_id` INT NOT NULL,
-  `job_id` INT,
-  `title` VARCHAR(255) NOT NULL,
-  `content` TEXT NOT NULL,
-  `created_at` DATETIME NOT NULL,
-  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
-  FOREIGN KEY (`job_id`) REFERENCES `jobs`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `jobs` (
@@ -408,6 +397,38 @@ CREATE INDEX idx_app_job_stage ON applications(job_id, stage_id);
 CREATE INDEX idx_invoices_status ON invoices(status);
 CREATE INDEX idx_invoices_date ON invoices(created_at);
 
+CREATE TABLE `cover_letters` (
+  `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `job_id` INT,
+  `title` VARCHAR(255) NOT NULL,
+  `content` TEXT NOT NULL,
+  `created_at` DATETIME NOT NULL,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`job_id`) REFERENCES `jobs`(`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE VIEW v_pipeline_board AS
+SELECT j.job_code, j.title AS job_title, s.name AS stage, u.full_name AS candidate,
+       cp.headline, cp.current_company, a.ats_score, a.rating
+FROM applications a
+JOIN jobs j ON j.id = a.job_id
+JOIN pipeline_stages s ON s.id = a.stage_id
+JOIN users u ON u.id = a.candidate_id
+LEFT JOIN candidate_profiles cp ON cp.user_id = u.id;
+CREATE VIEW v_revenue_by_plan AS
+SELECT p.name AS plan, p.audience, COUNT(*) AS so_giao_dich, SUM(i.amount) AS doanh_thu
+FROM invoices i JOIN subscription_plans p ON p.id = i.plan_id
+WHERE i.status = 'success'
+GROUP BY p.id;
+CREATE VIEW v_job_progress AS
+SELECT j.job_code, j.title, j.status, j.hired_count, j.headcount,
+       ROUND(100.0 * j.hired_count / j.headcount) AS pct_tuyen_xong,
+       (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS so_ung_vien
+FROM jobs j;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- Dữ liệu bảng roles
 INSERT INTO `roles` (`id`, `code`, `name`) VALUES
 (1, 'admin', 'Quản trị viên'),
@@ -425,29 +446,29 @@ INSERT INTO `subscription_plans` (`id`, `code`, `name`, `audience`, `product_typ
 (7, 'ENT_CUSTOM_API', 'Enterprise Custom API', 'enterprise', 'custom', 12, 125000000, 125000000, NULL, 'Hạn ngạch ATS 20.000 hồ sơ', 1);
 
 -- Dữ liệu bảng users
-INSERT INTO `users` (`id`, `user_code`, `role_id`, `full_name`, `email`, `phone`, `password_hash`, `avatar_url`, `plan_id`, `status`, `note`, `marketing_opt_in`, `signup_provider`, `created_at`, `last_login_at`) VALUES
-(1, 'USR-9901', 1, 'Trần Hoàng Khang', 'khang.tran@cvsmart.ai', '0900000001', 'pbkdf2_sha256$100000$817793364bfdcf8a$81f1cff0b4d8ed741fc9d492414f1d756f5ed567512a9147085be7be5645dc70', NULL, 6, 'active', NULL, 1, 'email', '2023-01-12 08:00:00', '2025-05-19 08:30:00'),
-(2, 'USR-8412', 2, 'Lê Thuỳ Dung', 'dung.le@vngcorp.com', '0900000002', 'pbkdf2_sha256$100000$57b0860a180803aa$f5abbff1345f89cf2aefe0a3936ef5acaf6a8a2bcde7b0af7bf5313a0ccf8b03', NULL, 6, 'active', NULL, 1, 'email', '2023-04-05 08:30:00', '2025-05-19 08:30:00'),
-(3, 'USR-7105', 3, 'Nguyễn Văn Minh', 'minh.nguyen@gmail.com', '0918345678', 'pbkdf2_sha256$100000$57c356c41d28db71$5b6754b63d35654fc56fff32b8ce2886fb64d6849d43de10fbe22c8dad195e5b', NULL, 3, 'active', NULL, 1, 'google', '2023-10-18 09:00:00', '2025-05-19 08:30:00'),
-(4, 'USR-6302', 3, 'Phạm Đăng Khoa', 'khoa.pd@freelance-hub.io', '0900000003', 'pbkdf2_sha256$100000$e140dd1941a9b12e$11ac95fc0f74646ecbeddb3d32684ef41ed9020f3866cd94da39ee44167d8881', NULL, 1, 'locked', 'Bị tố cáo spam CV', 1, 'email', '2024-02-02 10:00:00', '2025-05-01 21:00:00'),
-(5, 'USR-5022', 2, 'HR TechSolutions Corp', 'recruitment@techsolutions.vn', '0900000004', 'pbkdf2_sha256$100000$677a25d8110e1d6a$7676bd6bd8aef587ae4208496584d96a82c712dd0d7a19de507febbc7ae1c229', NULL, 4, 'unverified', 'Chờ duyệt GPKD', 1, 'email', '2025-05-19 07:12:00', NULL),
-(6, 'USR-5100', 2, 'Trần Hoàng Yến', 'yen.tran@techcorp.vn', '0900000005', 'pbkdf2_sha256$100000$c940ba45ee4b216e$dc4f556e4533b38454de4557e71e1b849f7912278e5238c7e063ea4c615af105', NULL, 6, 'active', NULL, 1, 'email', '2024-06-01 09:00:00', '2025-05-19 08:30:00'),
-(7, 'USR-5101', 2, 'Lê Hoàng Minh', 'minh.le@vngcorp.com', '0900000006', 'pbkdf2_sha256$100000$3326aa8c3a1d0a93$a117472934a158c9c0410326451cbc9e94f9b661a2f7487f86bd4bdeb4c37e48', NULL, 6, 'active', NULL, 1, 'email', '2024-03-10 09:00:00', '2025-05-19 08:30:00'),
-(8, 'USR-7201', 3, 'Nguyễn Hoàng Minh', 'hoangminh.nguyen@mail.vn', '0900000001', 'pbkdf2_sha256$100000$89dd78b2e3aa1b4f$8f8ea9634b05d9967906b2e747170d0d8c3eaa89d0f2c631729d39f1973bb4db', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(9, 'USR-7202', 3, 'Trần Thảo Linh', 'thaolinh.tran@mail.vn', '0900000002', 'pbkdf2_sha256$100000$3841d9c3f8f16a7a$a923256b620f5abc398be59ae4aadf6a71fb1999440ace73d86129acd318eb64', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(10, 'USR-7203', 3, 'Lê Đăng Khoa', 'khoa.le@mail.vn', '0900000003', 'pbkdf2_sha256$100000$362e69f2c73e8d19$0b20e43f96431d5d779d906e37ce2c4ec65cf9c31f05728903a9ae34a1dea9f8', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(11, 'USR-7204', 3, 'Phạm Quỳnh Anh', 'quynhanh.pham@mail.vn', '0900000004', 'pbkdf2_sha256$100000$6cdb3cffa974ab21$111007e48749e105dd50076e91df20158dea27ed40aeb71ac0113733ef550ed1', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(12, 'USR-7205', 3, 'Lê Hoàng Long', 'long.le@mail.vn', '0900000005', 'pbkdf2_sha256$100000$c20c906630d579a8$e3438fc6971f3b8905189a2ed64d4086a462ef0070925f9f4a8ecb361514a092', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(13, 'USR-7206', 3, 'Đặng Mỹ Linh', 'mylinh.dang@mail.vn', '0900000006', 'pbkdf2_sha256$100000$57cbd4d7eb858fc8$da141bc6d8c0f9bf3fbc6ff167165779569a37a99a736fd21c0e3cdc376409a0', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(14, 'USR-7207', 3, 'Vũ Đức Thắng', 'thang.vu@mail.vn', '0900000007', 'pbkdf2_sha256$100000$dad84dbd3bca6c52$ad1b4df4c2d07fd29229f2abdb81ff2a94951478cad1a5deafe1986ed1a9858b', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(15, 'USR-7208', 3, 'Trần Thị Thu Hà', 'thuha.tran@mail.vn', '0900000008', 'pbkdf2_sha256$100000$5ea3c41e49256b35$3f57aa7a54c2805189ba72a033d2752ec88cfa36f0ccc96a852563348bf72d4e', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(16, 'USR-7209', 3, 'Phạm Quốc Bảo', 'bao.pham@mail.vn', '0900000009', 'pbkdf2_sha256$100000$60dcc5c10980711b$c0a049c0fded67d2dd160f1e45fe6206962c2b683896ed2fb3c15811f8962594', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(17, 'USR-7210', 3, 'Hoàng Đình Trọng', 'trong.hoang@mail.vn', '0900000010', 'pbkdf2_sha256$100000$d570d4630a6efed0$a7a024f9de8fd9a9f653f6be7fc3b2a73ade8e1c4af32986955b8b3b99f3d09a', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(18, 'USR-7211', 3, 'Bùi Ngọc Lan', 'lan.bui@mail.vn', '0900000011', 'pbkdf2_sha256$100000$118003d29c9815ef$2c674b848737a4e294374f0324910031a7831ae516347e6b4654a44ed29ef650', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(19, 'USR-7212', 3, 'Ngô Gia Khiêm', 'khiem.ngo@mail.vn', '0900000012', 'pbkdf2_sha256$100000$fb2f4962938e5c9b$c6b6b79340f567b15df32750262ac25545067b5a67584140a4f24737139e418e', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(20, 'USR-7213', 3, 'Trần Lê Hoàng Lan', 'hoanglan.tran@gmail.com', '0900000013', 'pbkdf2_sha256$100000$2ee3dbd1b5601f14$26d158c10cfa65367e7b0dce345d2d5ea1b81786fa5ed58cf4e34192d6c19001', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(21, 'USR-7214', 3, 'Đặng Đình Toàn', 'toan.dd@techlead.io', '0900000014', 'pbkdf2_sha256$100000$bdf97a5103a9b4b9$d2bbd4bd2a5260ba0f19764d4c85b27e4e284f2948b9a0bf5ba057aa852a30d3', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
-(22, 'USR-7215', 3, 'Vũ Mai Phương', 'phuong.vu@fpt.edu.vn', '0900000015', 'pbkdf2_sha256$100000$78060e89ca9729ba$e9c508154aa1b41d8e2bf10906bd9ef6e9a6101513330a570fabe5885e92b0c1', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00');
+INSERT INTO `users` (`id`, `user_code`, `role_id`, `full_name`, `email`, `phone`, `password`, `avatar_url`, `plan_id`, `status`, `note`, `marketing_opt_in`, `signup_provider`, `created_at`, `last_login_at`) VALUES
+(1, 'USR-9901', 1, 'Trần Hoàng Khang', 'khang.tran@cvsmart.ai', '0900000001', '123456', NULL, 6, 'active', NULL, 1, 'email', '2023-01-12 08:00:00', '2025-05-19 08:30:00'),
+(2, 'USR-8412', 2, 'Lê Thuỳ Dung', 'dung.le@vngcorp.com', '0900000002', '123456', NULL, 6, 'active', NULL, 1, 'email', '2023-04-05 08:30:00', '2025-05-19 08:30:00'),
+(3, 'USR-7105', 3, 'Nguyễn Văn Minh', 'minh.nguyen@gmail.com', '0918345678', '123456', NULL, 3, 'active', NULL, 1, 'google', '2023-10-18 09:00:00', '2025-05-19 08:30:00'),
+(4, 'USR-6302', 3, 'Phạm Đăng Khoa', 'khoa.pd@freelance-hub.io', '0900000003', '123456', NULL, 1, 'locked', 'Bị tố cáo spam CV', 1, 'email', '2024-02-02 10:00:00', '2025-05-01 21:00:00'),
+(5, 'USR-5022', 2, 'HR TechSolutions Corp', 'recruitment@techsolutions.vn', '0900000004', '123456', NULL, 4, 'unverified', 'Chờ duyệt GPKD', 1, 'email', '2025-05-19 07:12:00', NULL),
+(6, 'USR-5100', 2, 'Trần Hoàng Yến', 'yen.tran@techcorp.vn', '0900000005', '123456', NULL, 6, 'active', NULL, 1, 'email', '2024-06-01 09:00:00', '2025-05-19 08:30:00'),
+(7, 'USR-5101', 2, 'Lê Hoàng Minh', 'minh.le@vngcorp.com', '0900000006', '123456', NULL, 6, 'active', NULL, 1, 'email', '2024-03-10 09:00:00', '2025-05-19 08:30:00'),
+(8, 'USR-7201', 3, 'Nguyễn Hoàng Minh', 'hoangminh.nguyen@mail.vn', '0900000001', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(9, 'USR-7202', 3, 'Trần Thảo Linh', 'thaolinh.tran@mail.vn', '0900000002', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(10, 'USR-7203', 3, 'Lê Đăng Khoa', 'khoa.le@mail.vn', '0900000003', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(11, 'USR-7204', 3, 'Phạm Quỳnh Anh', 'quynhanh.pham@mail.vn', '0900000004', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(12, 'USR-7205', 3, 'Lê Hoàng Long', 'long.le@mail.vn', '0900000005', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(13, 'USR-7206', 3, 'Đặng Mỹ Linh', 'mylinh.dang@mail.vn', '0900000006', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(14, 'USR-7207', 3, 'Vũ Đức Thắng', 'thang.vu@mail.vn', '0900000007', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(15, 'USR-7208', 3, 'Trần Thị Thu Hà', 'thuha.tran@mail.vn', '0900000008', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(16, 'USR-7209', 3, 'Phạm Quốc Bảo', 'bao.pham@mail.vn', '0900000009', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(17, 'USR-7210', 3, 'Hoàng Đình Trọng', 'trong.hoang@mail.vn', '0900000010', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(18, 'USR-7211', 3, 'Bùi Ngọc Lan', 'lan.bui@mail.vn', '0900000011', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(19, 'USR-7212', 3, 'Ngô Gia Khiêm', 'khiem.ngo@mail.vn', '0900000012', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(20, 'USR-7213', 3, 'Trần Lê Hoàng Lan', 'hoanglan.tran@gmail.com', '0900000013', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(21, 'USR-7214', 3, 'Đặng Đình Toàn', 'toan.dd@techlead.io', '0900000014', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00'),
+(22, 'USR-7215', 3, 'Vũ Mai Phương', 'phuong.vu@fpt.edu.vn', '0900000015', '123456', NULL, 1, 'active', NULL, 1, 'email', '2025-03-01 09:00:00', '2025-05-19 07:00:00');
 
 -- Dữ liệu bảng companies
 INSERT INTO `companies` (`id`, `name`, `tax_code`, `industry`, `website`, `verified`) VALUES
@@ -757,23 +778,3 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `body`, `is_read`, `creat
 (1, 3, 'Nhà tuyển dụng đã xem hồ sơ', 'CV_Senior_Java_NguyenVanMinh vừa được xem.', 0, '2025-05-19 14:33:00'),
 (2, 7, '3 ứng viên mới ứng tuyển', 'Có hồ sơ mới cho vị trí Senior Java Backend Engineer.', 0, '2025-11-20 08:00:00');
 
-CREATE VIEW v_pipeline_board AS
-SELECT j.job_code, j.title AS job_title, s.name AS stage, u.full_name AS candidate,
-       cp.headline, cp.current_company, a.ats_score, a.rating
-FROM applications a
-JOIN jobs j ON j.id = a.job_id
-JOIN pipeline_stages s ON s.id = a.stage_id
-JOIN users u ON u.id = a.candidate_id
-LEFT JOIN candidate_profiles cp ON cp.user_id = u.id;
-CREATE VIEW v_revenue_by_plan AS
-SELECT p.name AS plan, p.audience, COUNT(*) AS so_giao_dich, SUM(i.amount) AS doanh_thu
-FROM invoices i JOIN subscription_plans p ON p.id = i.plan_id
-WHERE i.status = 'success'
-GROUP BY p.id;
-CREATE VIEW v_job_progress AS
-SELECT j.job_code, j.title, j.status, j.hired_count, j.headcount,
-       ROUND(100.0 * j.hired_count / j.headcount) AS pct_tuyen_xong,
-       (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS so_ung_vien
-FROM jobs j;
-
-SET FOREIGN_KEY_CHECKS = 1;

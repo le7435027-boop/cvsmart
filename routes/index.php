@@ -32,7 +32,7 @@ if ($def['http'] !== null && $_SERVER['REQUEST_METHOD'] !== $def['http']) {
     exit;
 }
 
-// Mọi request POST đều phải có CSRF token (form dùng <?= csrf_field() ?>)
+// Mọi request POST đều phải có CSRF token (form gọi helper csrf_field())
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_valid()) {
     (new ErrorController)->show419();
     exit;

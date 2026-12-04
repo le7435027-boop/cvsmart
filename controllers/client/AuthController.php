@@ -43,7 +43,7 @@ class AuthController extends Controller
         $userModel = new User();
         $user      = $userModel->findByEmail($email);
 
-        if (!$user || !User::verifyPassword($password, $user['password_hash'])) {
+        if (!$user || !User::verifyPassword($password, $user['password'])) {
             unset($_POST['password']);
             $_SESSION['_old'] = $_POST;
             flash('error', 'Email hoặc mật khẩu không đúng.');
@@ -87,6 +87,20 @@ class AuthController extends Controller
         if (auth()) {
             $this->redirect(self::homeFor(auth()['role_code']));
         }
+
+        // Giữ lại trang đích nội bộ (ví dụ mẫu CV vừa chọn) qua bước đăng ký/đăng nhập.
+        $next = (string) $this->input('next', '');
+        if ($next !== '') {
+            $parts = parse_url($next);
+            $basePath = rtrim((string) parse_url(BASE_URL, PHP_URL_PATH), '/');
+            $path = (string) ($parts['path'] ?? '');
+            $sameHost = isset($parts['host']) && strcasecmp((string)$parts['host'], (string)($_SERVER['HTTP_HOST'] ?? '')) === 0;
+            $insideApp = $path !== '' && ($basePath === '' || str_starts_with($path, $basePath . '/'));
+            if ($sameHost && $insideApp) {
+                $_SESSION['_intended'] = $path . (!empty($parts['query']) ? '?' . $parts['query'] : '');
+            }
+        }
+
         $role = $this->input('role') === 'recruiter' ? 'recruiter' : 'candidate';
         $this->render('client/auth/register', ['role' => $role], 'Đăng ký');
     }
@@ -127,8 +141,18 @@ class AuthController extends Controller
         if (!isset($errors['email']) && (new User())->emailExists($data['email'])) {
             $errors['email'] = 'Email này đã được đăng ký.';
         }
-        if (!isset($errors['password']) && $data['password'] !== (string) ($_POST['password_confirmation'] ?? '')) {
+        if (!isset($errors['password'])) {
+            $password = $data['password'];
+            if (!preg_match('/[a-z]/', $password) || !preg_match('/[A-Z]/', $password)
+                || !preg_match('/[0-9]/', $password) || !preg_match('/[^A-Za-z0-9]/', $password)) {
+                $errors['password'] = 'Mật khẩu cần có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.';
+            }
+        }
+        if ($data['password'] !== (string) ($_POST['password_confirmation'] ?? '')) {
             $errors['password_confirmation'] = 'Mật khẩu nhập lại không khớp.';
+        }
+        if (empty($_POST['terms_accepted'])) {
+            $errors['terms_accepted'] = 'Bạn cần đồng ý với điều khoản và chính sách quyền riêng tư.';
         }
         if ($errors) {
             unset($_POST['password'], $_POST['password_confirmation']);

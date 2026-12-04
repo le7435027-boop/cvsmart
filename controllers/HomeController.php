@@ -1,9 +1,15 @@
+
 <?php
 
 class HomeController
 {
-    public function index() 
+    public function index()
     {
-        require_once PATH_VIEW . 'home.php';
+        $templates = [];
+        $plans = [];
+        $latestJobs = [];
+        $companies = [];
+
+        require PATH_VIEW . 'client/home.php';
     }
 }
