@@ -87,6 +87,20 @@ class AuthController extends Controller
         if (auth()) {
             $this->redirect(self::homeFor(auth()['role_code']));
         }
+
+        // Giữ lại trang đích nội bộ (ví dụ mẫu CV vừa chọn) qua bước đăng ký/đăng nhập.
+        $next = (string) $this->input('next', '');
+        if ($next !== '') {
+            $parts = parse_url($next);
+            $basePath = rtrim((string) parse_url(BASE_URL, PHP_URL_PATH), '/');
+            $path = (string) ($parts['path'] ?? '');
+            $sameHost = isset($parts['host']) && strcasecmp((string)$parts['host'], (string)($_SERVER['HTTP_HOST'] ?? '')) === 0;
+            $insideApp = $path !== '' && ($basePath === '' || str_starts_with($path, $basePath . '/'));
+            if ($sameHost && $insideApp) {
+                $_SESSION['_intended'] = $path . (!empty($parts['query']) ? '?' . $parts['query'] : '');
+            }
+        }
+
         $role = $this->input('role') === 'recruiter' ? 'recruiter' : 'candidate';
         $this->render('client/auth/register', ['role' => $role], 'Đăng ký');
     }

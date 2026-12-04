@@ -1989,6 +1989,703 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
             line-height: 1.7
         }
     }
+
+    /* HOME CLIENT VIEW — TYPOGRAPHY STANDARD */
+    .guest-home {
+        font-size: 16px;
+        line-height: 1.6
+    }
+
+    .guest-wrap,
+    .guest-header-inner {
+        width: min(1200px, calc(100% - 48px))
+    }
+
+    .guest-header {
+        height: 72px
+    }
+
+    .guest-header-inner {
+        gap: 30px
+    }
+
+    .guest-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 21px
+    }
+
+    .guest-brand strong {
+        font-size: 17px
+    }
+
+    .guest-brand small {
+        font-size: 11px
+    }
+
+    .guest-nav {
+        gap: 24px
+    }
+
+    .guest-nav a {
+        font-size: 14px
+    }
+
+    .guest-actions {
+        gap: 10px
+    }
+
+    .guest-btn {
+        font-size: 14px;
+        padding: 11px 16px
+    }
+
+    .guest-icon-btn {
+        width: 38px;
+        height: 38px
+    }
+
+    .guest-notice {
+        font-size: 12px
+    }
+
+    .guest-notice-inner {
+        min-height: 38px
+    }
+
+    .guest-notice-actions a {
+        font-size: 11px;
+        padding: 6px 12px
+    }
+
+    .guest-hero {
+        padding: 42px 0 44px
+    }
+
+    .guest-kicker {
+        font-size: 12px;
+        padding: 7px 13px
+    }
+
+    .guest-hero-title {
+        font-size: clamp(34px, 3.2vw, 44px);
+        line-height: 1.18;
+        letter-spacing: -1px;
+        margin: 12px 0 8px
+    }
+
+    .guest-hero-sub {
+        font-size: 16px;
+        line-height: 1.7;
+        max-width: 780px
+    }
+
+    .guest-status {
+        font-size: 12px
+    }
+
+    .guest-demo-grid {
+        gap: 24px;
+        margin-top: 24px
+    }
+
+    .guest-panel {
+        border-radius: 15px
+    }
+
+    .guest-panel-head {
+        padding: 20px 21px 15px
+    }
+
+    .guest-panel-title {
+        font-size: 16px
+    }
+
+    .guest-panel-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 16px
+    }
+
+    .guest-mini-badge {
+        font-size: 10px;
+        padding: 5px 8px
+    }
+
+    .guest-form {
+        padding: 0 21px 20px
+    }
+
+    .guest-field {
+        margin-bottom: 14px
+    }
+
+    .guest-label {
+        font-size: 13px;
+        margin-bottom: 7px
+    }
+
+    .guest-select,
+    .guest-textarea {
+        font-size: 14px;
+        padding: 12px 13px;
+        border-radius: 10px
+    }
+
+    .guest-upload {
+        min-height: 125px;
+        padding: 17px
+    }
+
+    .guest-upload-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+        margin-bottom: 8px
+    }
+
+    .guest-upload strong {
+        font-size: 14px;
+        margin-bottom: 5px
+    }
+
+    .guest-upload small {
+        font-size: 11px;
+        line-height: 1.55
+    }
+
+    .guest-or {
+        font-size: 11px;
+        margin: 11px 0
+    }
+
+    .guest-textarea {
+        height: 82px;
+        line-height: 1.6
+    }
+
+    .guest-analyze {
+        height: 46px;
+        font-size: 14px;
+        border-radius: 10px
+    }
+
+    .guest-form-note {
+        font-size: 11px;
+        margin-top: 9px
+    }
+
+    .guest-results {
+        padding: 0 19px 19px
+    }
+
+    .guest-score-box {
+        grid-template-columns: 112px 1fr;
+        gap: 14px;
+        padding: 14px
+    }
+
+    .guest-score {
+        padding: 11px 6px
+    }
+
+    .guest-score small {
+        font-size: 11px
+    }
+
+    .guest-score strong {
+        font-size: 34px
+    }
+
+    .guest-score span {
+        font-size: 11px
+    }
+
+    .guest-score em {
+        font-size: 9px;
+        padding: 3px 6px
+    }
+
+    .guest-metrics {
+        gap: 9px
+    }
+
+    .guest-metric {
+        font-size: 11px
+    }
+
+    .guest-meter {
+        height: 6px
+    }
+
+    .guest-suggestion {
+        margin-top: 11px;
+        padding: 14px;
+        gap: 10px
+    }
+
+    .guest-suggestion-icon {
+        font-size: 17px
+    }
+
+    .guest-suggestion strong {
+        font-size: 13px;
+        margin-bottom: 4px
+    }
+
+    .guest-suggestion p {
+        font-size: 11px;
+        line-height: 1.6
+    }
+
+    .guest-locked-list {
+        gap: 8px;
+        margin-top: 11px
+    }
+
+    .guest-locked {
+        padding: 12px;
+        font-size: 11px;
+        border-radius: 10px
+    }
+
+    .guest-locked b {
+        font-size: 11px
+    }
+
+    .guest-result-footer {
+        margin-top: 12px;
+        font-size: 11px;
+        gap: 12px
+    }
+
+    .guest-result-footer .guest-btn {
+        padding: 10px 13px;
+        font-size: 11px
+    }
+
+    .guest-section {
+        padding: 42px 0 46px
+    }
+
+    .guest-section-heading {
+        margin-bottom: 22px
+    }
+
+    .guest-section-title {
+        font-size: 30px;
+        line-height: 1.2;
+        letter-spacing: -.6px;
+        margin: 8px 0 6px
+    }
+
+    .guest-section-desc {
+        font-size: 15px;
+        line-height: 1.65;
+        max-width: 780px
+    }
+
+    .guest-preview-note {
+        font-size: 12px
+    }
+
+    .guest-template-grid {
+        gap: 18px
+    }
+
+    .guest-template-thumb {
+        height: 190px
+    }
+
+    .guest-cv-paper {
+        height: 150px
+    }
+
+    .guest-template-tag,
+    .guest-template-ats {
+        font-size: 10px;
+        padding: 5px 8px
+    }
+
+    .guest-template-body {
+        padding: 15px 16px 17px
+    }
+
+    .guest-template-title {
+        margin-bottom: 7px
+    }
+
+    .guest-template-title strong {
+        font-size: 15px;
+        line-height: 1.4
+    }
+
+    .guest-template-title span {
+        font-size: 11px
+    }
+
+    .guest-template-body p {
+        font-size: 13px;
+        line-height: 1.6;
+        min-height: 40px
+    }
+
+    .guest-template-link {
+        font-size: 13px;
+        margin-top: 10px
+    }
+
+    .guest-pricing {
+        padding: 46px 0 52px
+    }
+
+    .guest-pricing-head {
+        max-width: 780px;
+        margin-bottom: 25px
+    }
+
+    .guest-pricing-head .guest-kicker {
+        font-size: 11px
+    }
+
+    .guest-pricing-head .guest-section-title {
+        font-size: 30px;
+        margin: 10px 0
+    }
+
+    .guest-pricing-head p {
+        font-size: 15px;
+        line-height: 1.65
+    }
+
+    .guest-price-table {
+        min-width: 780px;
+        font-size: 13px
+    }
+
+    .guest-price-table th,
+    .guest-price-table td {
+        padding: 14px 16px
+    }
+
+    .guest-price-table thead th {
+        font-size: 14px
+    }
+
+    .guest-price-table tbody td:first-child strong {
+        font-size: 14px;
+        margin-bottom: 4px
+    }
+
+    .guest-price-table tbody td:first-child small {
+        font-size: 12px
+    }
+
+    .guest-price-table tfoot td {
+        padding: 12px
+    }
+
+    .guest-price-table tfoot a {
+        padding: 10px 12px;
+        font-size: 12px
+    }
+
+    .guest-cta {
+        padding: 44px 0 48px
+    }
+
+    .guest-cta-box {
+        max-width: 1080px;
+        padding: 34px 38px;
+        border-radius: 16px
+    }
+
+    .guest-cta h2 {
+        font-size: 34px;
+        line-height: 1.2;
+        margin: 10px 0
+    }
+
+    .guest-cta p {
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 620px
+    }
+
+    .guest-cta-actions {
+        min-width: 230px;
+        gap: 10px
+    }
+
+    .guest-cta-actions a {
+        padding: 13px;
+        font-size: 13px
+    }
+
+    .guest-footer {
+        padding: 36px 0 21px
+    }
+
+    .guest-footer-grid {
+        gap: 30px
+    }
+
+    .guest-footer-brand {
+        font-size: 16px;
+        margin-bottom: 12px
+    }
+
+    .guest-footer-brand .guest-logo {
+        width: 32px;
+        height: 32px;
+        font-size: 17px
+    }
+
+    .guest-footer p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 12px
+    }
+
+    .guest-footer h4 {
+        font-size: 14px;
+        margin: 5px 0 12px
+    }
+
+    .guest-footer a {
+        font-size: 12px;
+        margin: 9px 0
+    }
+
+    .guest-footer-bottom {
+        margin-top: 24px;
+        padding-top: 15px;
+        font-size: 11px
+    }
+
+    .guest-toast {
+        padding: 13px;
+        font-size: 13px;
+        line-height: 1.6
+    }
+
+    @media(max-width:900px) {
+
+        .guest-wrap,
+        .guest-header-inner {
+            width: calc(100% - 36px)
+        }
+
+        .guest-header-inner {
+            gap: 18px
+        }
+
+        .guest-nav {
+            gap: 14px
+        }
+
+        .guest-nav a {
+            font-size: 12px
+        }
+
+        .guest-hero-title {
+            font-size: 36px
+        }
+
+        .guest-template-thumb {
+            height: 165px
+        }
+    }
+
+    @media(max-width:650px) {
+
+        .guest-wrap,
+        .guest-header-inner {
+            width: calc(100% - 28px)
+        }
+
+        .guest-header {
+            height: auto;
+            min-height: 62px;
+            padding: 10px 0
+        }
+
+        .guest-brand strong {
+            font-size: 16px
+        }
+
+        .guest-brand small {
+            font-size: 10px
+        }
+
+        .guest-nav {
+            gap: 10px
+        }
+
+        .guest-nav a {
+            font-size: 11px
+        }
+
+        .guest-actions .guest-btn {
+            font-size: 12px;
+            padding: 9px 11px
+        }
+
+        .guest-notice {
+            font-size: 11px
+        }
+
+        .guest-notice-actions a {
+            font-size: 10px
+        }
+
+        .guest-hero {
+            padding: 30px 0
+        }
+
+        .guest-kicker {
+            font-size: 11px
+        }
+
+        .guest-hero-title {
+            font-size: 30px;
+            letter-spacing: -.5px
+        }
+
+        .guest-hero-sub {
+            font-size: 14px
+        }
+
+        .guest-panel-head {
+            padding: 16px 15px 12px
+        }
+
+        .guest-panel-title {
+            font-size: 14px
+        }
+
+        .guest-form {
+            padding: 0 15px 16px
+        }
+
+        .guest-label {
+            font-size: 12px
+        }
+
+        .guest-select,
+        .guest-textarea {
+            font-size: 13px
+        }
+
+        .guest-upload strong {
+            font-size: 13px
+        }
+
+        .guest-upload small {
+            font-size: 10px
+        }
+
+        .guest-analyze {
+            font-size: 13px
+        }
+
+        .guest-results {
+            padding: 0 14px 15px
+        }
+
+        .guest-suggestion strong {
+            font-size: 12px
+        }
+
+        .guest-suggestion p {
+            font-size: 10px
+        }
+
+        .guest-section {
+            padding: 30px 0
+        }
+
+        .guest-section-title,
+        .guest-pricing-head .guest-section-title {
+            font-size: 25px
+        }
+
+        .guest-section-desc,
+        .guest-pricing-head p {
+            font-size: 13px
+        }
+
+        .guest-template-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 11px
+        }
+
+        .guest-template-thumb {
+            height: 125px;
+            padding: 9px
+        }
+
+        .guest-cv-paper {
+            height: 102px;
+            width: 68%;
+            padding: 7px
+        }
+
+        .guest-template-body {
+            padding: 10px
+        }
+
+        .guest-template-title strong {
+            font-size: 12px
+        }
+
+        .guest-template-title span {
+            font-size: 10px
+        }
+
+        .guest-template-body p {
+            font-size: 11px;
+            min-height: 0
+        }
+
+        .guest-template-link {
+            font-size: 11px
+        }
+
+        .guest-cta-box {
+            padding: 22px
+        }
+
+        .guest-cta h2 {
+            font-size: 26px
+        }
+
+        .guest-cta p {
+            font-size: 12px
+        }
+
+        .guest-cta-actions {
+            grid-template-columns: 1fr
+        }
+
+        .guest-footer-grid {
+            gap: 20px
+        }
+
+        .guest-footer p,
+        .guest-footer a {
+            font-size: 11px
+        }
+
+        .guest-footer h4 {
+            font-size: 12px
+        }
+
+        .guest-footer-bottom {
+            font-size: 10px;
+            line-height: 1.7
+        }
+    }
 </style>
 
 <div class="col-12 p-0 guest-home">
@@ -2208,7 +2905,7 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
                     <tfoot>
                         <tr>
                             <td></td>
-                            <td><span style="font-size:8px;color:#7c8294">Đang dùng</span></td>
+                            <td><span style="font-size:15px;color:#7c8294">Đang dùng</span></td>
                             <td><a href="<?= e($registerUrl) ?>">Tạo tài khoản miễn phí</a></td>
                             <td><a href="<?= e($pricingUrl) ?>">Nâng cấp Pro</a></td>
                         </tr>

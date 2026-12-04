@@ -18,6 +18,7 @@ return [
 
     // Mẫu CV
     'templates'              => route(TemplateController::class, 'index'),
+    'templates/preview'      => route(TemplateController::class, 'preview'),
 
     // Bảng giá, thanh toán, hoá đơn
     'pricing'                => route(PricingController::class, 'index'),

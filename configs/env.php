@@ -5,7 +5,15 @@ define('APP_NAME',          'CVSmart');
 
 define('APP_DEBUG',         true);   
 
-define('BASE_URL',          'http://localhost:8000/');
+// Tự nhận diện URL gốc: chạy được cả Laragon trong thư mục con và PHP built-in server.
+$cvsmartScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$cvsmartHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$cvsmartScriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+$cvsmartBasePath = rtrim($cvsmartScriptDir, '/');
+if ($cvsmartBasePath === '.' || $cvsmartBasePath === '/') {
+    $cvsmartBasePath = '';
+}
+define('BASE_URL', $cvsmartScheme . '://' . $cvsmartHost . $cvsmartBasePath . '/');
 
 define('PATH_ROOT',         __DIR__ . '/../');
 
