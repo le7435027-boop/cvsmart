@@ -43,7 +43,7 @@ class AuthController extends Controller
         $userModel = new User();
         $user      = $userModel->findByEmail($email);
 
-        if (!$user || !User::verifyPassword($password, $user['password_hash'])) {
+        if (!$user || !User::verifyPassword($password, $user['password'])) {
             unset($_POST['password']);
             $_SESSION['_old'] = $_POST;
             flash('error', 'Email hoặc mật khẩu không đúng.');
