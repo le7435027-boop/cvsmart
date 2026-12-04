@@ -1,4 +1,5 @@
 <?php
+
 /**
  * View: client/pricing/billing
  * Dữ liệu dự kiến từ controller: không có
@@ -23,8 +24,8 @@ $escapeView = static function ($value): string {
                         <div class="list-group-item px-0">
                             <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
                             <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
+                                                                                    $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
+                                                                                    ?></pre>
                         </div>
                     <?php endforeach; ?>
                 </div>
