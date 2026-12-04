@@ -4,15 +4,32 @@ class Invoice extends BaseModel
 {
     protected $table = 'invoices';
     protected $fillable = [
-        'invoice_no', 'user_id', 'company_id', 'plan_id', 'voucher_id', 'list_amount', 'discount_amount',
-        'amount', 'vat_included', 'vat_invoice_requested', 'payment_method', 'gateway', 'gateway_ref',
-        'status', 'note', 'created_at',
+        'invoice_no',
+        'user_id',
+        'company_id',
+        'plan_id',
+        'voucher_id',
+        'list_amount',
+        'discount_amount',
+        'amount',
+        'vat_included',
+        'vat_invoice_requested',
+        'payment_method',
+        'gateway',
+        'gateway_ref',
+        'status',
+        'note',
+        'created_at',
     ];
 
     public const METHODS  = ['vietqr', 'vnpay', 'momo', 'visa', 'stripe', 'bank_wire'];
     private const GATEWAY = [
-        'vietqr' => 'VNPAY / VietQR', 'vnpay' => 'VNPAY / VietQR', 'momo' => 'MoMo',
-        'visa'   => 'Visa / Mastercard', 'stripe' => 'Stripe', 'bank_wire' => null,
+        'vietqr' => 'VNPAY / VietQR',
+        'vnpay' => 'VNPAY / VietQR',
+        'momo' => 'MoMo',
+        'visa'   => 'Visa / Mastercard',
+        'stripe' => 'Stripe',
+        'bank_wire' => null,
     ];
 
     private function nextInvoiceNo(): string
@@ -124,6 +141,12 @@ class Invoice extends BaseModel
 
             $audience = $this->fetchValue("SELECT audience FROM subscription_plans WHERE id = ?", [$inv['plan_id']]);
             (new User())->setPlan((int) $inv['user_id'], $audience === 'candidate' ? 1 : null);
+            (new Notification())->push(
+                (int) $inv['user_id'],
+                'Hoàn tiền thành công',
+                'Hoá đơn ' . $inv['invoice_no'] .
+                    ' đã được hoàn tiền. Vui lòng kiểm tra chi tiết giao dịch trong mục Gói & hoá đơn.'
+            );
         });
         return true;
     }
@@ -160,8 +183,14 @@ class Invoice extends BaseModel
     {
         $where  = ['1=1'];
         $params = [];
-        if (!empty($f['status'])) { $where[] = 'i.status = ?';         $params[] = $f['status']; }
-        if (!empty($f['method'])) { $where[] = 'i.payment_method = ?'; $params[] = $f['method']; }
+        if (!empty($f['status'])) {
+            $where[] = 'i.status = ?';
+            $params[] = $f['status'];
+        }
+        if (!empty($f['method'])) {
+            $where[] = 'i.payment_method = ?';
+            $params[] = $f['method'];
+        }
         if (!empty($f['q'])) {
             $where[] = '(i.invoice_no LIKE ? OR u.full_name LIKE ? OR u.email LIKE ?)';
             array_push($params, "%{$f['q']}%", "%{$f['q']}%", "%{$f['q']}%");

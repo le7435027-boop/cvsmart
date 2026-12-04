@@ -47,7 +47,7 @@ $durationLabel = $duration > 0
 
 $listAmount = (int) ($invoice['list_amount'] ?? 0);
 $discountAmount = max(0, (int) ($invoice['discount_amount'] ?? 0));
-$paidAmount = max(0, (int) ($invoice['amount'] ?? 0));
+$paidAmount = abs((int) ($invoice['amount'] ?? 0));
 $paymentMethod = $methodLabels[$invoice['payment_method'] ?? ''] ?? 'Chưa xác định';
 $invoiceNo = (string) ($invoice['invoice_no'] ?? '');
 $paidAt = !empty($invoice['created_at'])
@@ -546,19 +546,42 @@ $primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV với AI' : 'Đ�
 
             <aside class="cs-perks">
                 <span class="cs-tag">✦ CVSMART AI PRO</span>
-                <h2><?= $isSuccess ? 'Sẵn sàng cho bước tiến sự nghiệp mới' : 'Các quyền lợi sẽ được mở khi kích hoạt' ?></h2>
-                <p><?= $isSuccess
-                        ? 'Mọi công cụ bạn cần để tạo hồ sơ nổi bật đã được mở khóa trong thời hạn gói dịch vụ.'
-                        : 'Sau khi giao dịch được xác nhận thành công, hệ thống sẽ tự động kích hoạt các quyền lợi tương ứng với gói bạn đã chọn.' ?></p>
-                <ul>
-                    <li>Tạo và chỉnh sửa CV theo quyền lợi gói</li>
-                    <li>Mẫu CV chuyên nghiệp, chuẩn ATS</li>
-                    <li>Chấm điểm và tối ưu từ khóa ATS</li>
-                    <li>Xuất PDF theo quyền lợi gói</li>
-                    <li>Hỗ trợ trong quá trình sử dụng CVSmart</li>
-                </ul>
+
+                <h2>
+                    <?= $isRefunded
+                        ? 'Giao dịch đã được hoàn tiền'
+                        : ($isSuccess
+                            ? 'Sẵn sàng cho bước tiến sự nghiệp mới'
+                            : 'Các quyền lợi sẽ được mở khi kích hoạt') ?>
+                </h2>
+
+                <p>
+                    <?= $isRefunded
+                        ? 'Giao dịch đã được hoàn tiền. Gói dịch vụ liên quan đã bị huỷ và quyền lợi tương ứng không còn hiệu lực.'
+                        : ($isSuccess
+                            ? 'Mọi công cụ bạn cần để tạo hồ sơ nổi bật đã được mở khóa trong thời hạn gói dịch vụ.'
+                            : 'Sau khi giao dịch được xác nhận thành công, hệ thống sẽ tự động kích hoạt các quyền lợi tương ứng với gói bạn đã chọn.') ?>
+                </p>
+
+                <?php if (!$isRefunded): ?>
+                    <ul>
+                        <li>Tạo và chỉnh sửa CV theo quyền lợi gói</li>
+                        <li>Mẫu CV chuyên nghiệp, chuẩn ATS</li>
+                        <li>Chấm điểm và tối ưu từ khóa ATS</li>
+                        <li>Xuất PDF theo quyền lợi gói</li>
+                        <li>Hỗ trợ trong quá trình sử dụng CVSmart</li>
+                    </ul>
+                <?php endif; ?>
+
                 <hr style="border-color:rgba(255,255,255,.2);margin:22px 0">
-                <small>♢ <?= $isSuccess ? 'Tài khoản của bạn đã được cập nhật quyền lợi.' : 'Trạng thái kích hoạt được cập nhật theo trạng thái giao dịch.' ?></small>
+
+                <small>
+                    ♢ <?= $isRefunded
+                            ? 'Quyền lợi gói dịch vụ đã được thu hồi.'
+                            : ($isSuccess
+                                ? 'Tài khoản của bạn đã được cập nhật quyền lợi.'
+                                : 'Trạng thái kích hoạt được cập nhật theo trạng thái giao dịch.') ?>
+                </small>
             </aside>
         </div>
 

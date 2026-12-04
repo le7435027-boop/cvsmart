@@ -33,4 +33,12 @@ return [
     'notifications/count'    => route(NotificationController::class, 'unreadCount', 'auth'),
     'notifications/read'     => route(NotificationController::class, 'markRead', 'auth', 'POST'),
     'notifications/read-all' => route(NotificationController::class, 'markAllRead', 'auth', 'POST'),
+
+
+    //checkoutSuccess
+    'checkoutSuccess' => route(
+        PricingController::class,
+        'checkoutSuccess',
+        'candidate|recruiter'
+    ),
 ];
