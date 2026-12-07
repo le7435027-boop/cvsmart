@@ -16,10 +16,29 @@ class JobController extends Controller
             'priority'   => $this->input('priority'),
         ];
 
+        $jobModel = new Job();
+        $result = $jobModel->searchOpen($filters, $this->page());
+
+        // Chọn tin để xem nhanh ngay tại cột phải của trang danh sách.
+        // Chỉ cho phép xem các tin đang mở và thuộc kết quả hiện tại.
+        $jobs = $result['data'] ?? [];
+        $selectedId = (int) $this->input('selected_job');
+        $visibleIds = array_map(static fn($item) => (int) $item['id'], $jobs);
+
+        if (!$selectedId || !in_array($selectedId, $visibleIds, true)) {
+            $selectedId = (int) ($jobs[0]['id'] ?? 0);
+        }
+
+        $selectedJob = $selectedId > 0 ? $jobModel->detail($selectedId) : null;
+        if (!$selectedJob || ($selectedJob['status'] ?? '') !== 'open') {
+            $selectedJob = null;
+        }
+
         $this->render('client/jobs/index', [
-            'filters' => $filters,
-            'result'  => (new Job())->searchOpen($filters, $this->page()),
-            'skills'  => (new Skill())->grouped(),
+            'filters'      => $filters,
+            'result'       => $result,
+            'skills'       => (new Skill())->grouped(),
+            'selectedJob'  => $selectedJob,
         ], 'Việc làm');
     }
 

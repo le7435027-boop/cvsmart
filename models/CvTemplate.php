@@ -40,6 +40,22 @@ class CvTemplate extends BaseModel
         );
     }
 
+    /** Tên ngành nghề đã gắn với một mẫu CV. */
+    public function industryNames(int $templateId): array
+    {
+        return array_column(
+            $this->fetchAll(
+                "SELECT i.name
+                   FROM cv_template_industries ti
+                   JOIN industries i ON i.id = ti.industry_id
+                  WHERE ti.template_id = ?
+                  ORDER BY i.name ASC",
+                [$templateId]
+            ),
+            'name'
+        );
+    }
+
     public function industryIds(int $templateId): array
     {
         return array_map('intval', array_column(

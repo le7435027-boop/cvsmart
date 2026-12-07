@@ -18,6 +18,8 @@ return [
 
     // Mẫu CV
     'templates'              => route(TemplateController::class, 'index'),
+    // Tương thích URL cũ: ?action=show cũng mở thư viện mẫu CV.
+    'show'                   => route(TemplateController::class, 'index'),
     'templates/preview'      => route(TemplateController::class, 'preview'),
 
     // Bảng giá, thanh toán, hoá đơn

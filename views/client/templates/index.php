@@ -946,7 +946,7 @@ $formatUsage = static function ($count): string {
                 <a href="<?= $h(url('')) ?>">Trang chủ</a>
                 <a href="<?= $h(url('templates')) ?>">Mẫu CV nổi bật</a>
                 <a href="<?= $h(url('register')) ?>">Tạo thử CV với AI</a>
-                <a href="<?= $h(url('jobs')) ?>">Tìm năng AI</a>
+                <a href="<?= $h(url('jobs')) ?>">Tính năng AI</a>
                 <a href="<?= $h(url('pricing')) ?>">Bảng giá</a>
             </nav>
             <div class="cv-header-actions">
@@ -961,7 +961,7 @@ $formatUsage = static function ($count): string {
         <div class="cv-wrap">
             <span class="cv-pill">● THƯ VIỆN MỞ CHO KHÁCH (GUEST OPEN ACCESS) &nbsp; · &nbsp; Không cần thẻ tín dụng & Không đăng nhập</span>
             <h2>Khám phá <?= number_format($publishedCount) ?>+ mẫu CV chuẩn ATS được chuyên gia tuyển dụng khuyên dùng</h2>
-            <p class="cv-hero-copy">Khách có thể xem trước đầy đủ, chọn màu sắc trực tiếp và cùng thang lập tức mà không cần tạo tài khoản. Vượt mọi rào cản thuật toán quốc tế.</p>
+            <p class="cv-hero-copy">Khách có thể khám phá bố cục, thông tin và khả năng tương thích ATS của từng mẫu trước khi lựa chọn. Không cần đăng nhập để xem thư viện.</p>
 
             <form class="cv-searchbar" method="get" action="<?= $h($templatesUrl) ?>">
                 <input class="cv-search-input" type="search" name="q" value="<?= $h($keyword) ?>" placeholder="⌕  Tìm theo chức danh, ngành nghề, kỹ năng (ví dụ: Data Analyst)">
@@ -1148,7 +1148,7 @@ $formatUsage = static function ($count): string {
         <section class="cv-cta">
             <div>
                 <span class="cv-pill" style="background:#ffffff20;border-color:#ffffff35;color:#fff">ϟ Chế độ trải nghiệm thử (No Signup Required)</span>
-                <h2>Tìm thấy mẫu ứng ý? Hãy để AI CV giúp bạn ghi điểm trong 3 phút!</h2>
+                <h2>Tìm thấy mẫu ưng ý? Hãy để AI CV giúp bạn ghi điểm trong 3 phút!</h2>
                 <p>Chỉ cần cung cấp vị trí ứng tuyển, AI sẽ tự động phân tích và tạo nội dung chuẩn định dạng Harvard ATS. Tải bản nháp PDF hoàn toàn miễn phí.</p>
             </div>
             <div class="cv-cta-actions">

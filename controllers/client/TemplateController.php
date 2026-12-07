@@ -49,12 +49,8 @@ class TemplateController extends Controller
 
         $userTier = auth() ? (new Subscription())->tierFor($this->userId()) : 'free';
         $template['locked'] = !CvTemplate::tierAllows($userTier, (string)($template['access_tier'] ?? 'free'));
-        $template['industry_names'] = $template['industry_names'] ?? '';
-        $template['industries'] = [];
-        foreach ((new Industry())->all('name ASC') as $industry) {
-            // Chỉ hiển thị nhãn ngành đã gắn với mẫu nếu dữ liệu có sẵn.
-            $template['industries'][] = $industry['name'];
-        }
+        // Chỉ lấy ngành nghề thực sự được liên kết với mẫu, không hiển thị toàn bộ ngành.
+        $template['industries'] = (new CvTemplate())->industryNames((int) $template['id']);
 
         $this->render('client/templates/preview', [
             'template' => $template,

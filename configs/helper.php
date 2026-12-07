@@ -104,7 +104,7 @@ if (!function_exists('errors')) {
 
 
 if (!function_exists('auth')) {
-   
+
     function auth(): ?array
     {
         return $_SESSION['user'] ?? null;
@@ -154,14 +154,47 @@ if (!function_exists('money')) {
 }
 
 
+
 if (!function_exists('salary_range')) {
     function salary_range(array $job): string
     {
-        if (!empty($job['salary_negotiable'])) return 'Thoả thuận';
-        if (isset($job['show_salary']) && !$job['show_salary']) return 'Hấp dẫn';
-        if ($job['salary_min'] && $job['salary_max']) return "{$job['salary_min']} - {$job['salary_max']} triệu";
-        if ($job['salary_max']) return "Tới {$job['salary_max']} triệu";
-        if ($job['salary_min']) return "Từ {$job['salary_min']} triệu";
-        return 'Thoả thuận';
+        // Lấy dữ liệu an toàn, tránh Undefined array key
+        $salaryMin = $job['salary_min'] ?? null;
+        $salaryMax = $job['salary_max'] ?? null;
+
+        $negotiable = !empty($job['salary_negotiable']);
+        $showSalary = $job['show_salary'] ?? true;
+
+        // Lương thỏa thuận
+        if ($negotiable) {
+            return 'Thỏa thuận';
+        }
+
+        // Không công khai mức lương
+        if (!$showSalary) {
+            return 'Hấp dẫn';
+        }
+
+        // Chuyển về số để kiểm tra
+        $salaryMin = is_numeric($salaryMin) ? (float) $salaryMin : 0;
+        $salaryMax = is_numeric($salaryMax) ? (float) $salaryMax : 0;
+
+        // Có cả lương tối thiểu và tối đa
+        if ($salaryMin > 0 && $salaryMax > 0) {
+            return "{$salaryMin} - {$salaryMax} triệu";
+        }
+
+        // Chỉ có lương tối đa
+        if ($salaryMax > 0) {
+            return "Tới {$salaryMax} triệu";
+        }
+
+        // Chỉ có lương tối thiểu
+        if ($salaryMin > 0) {
+            return "Từ {$salaryMin} triệu";
+        }
+
+        // Không có dữ liệu lương
+        return 'Thỏa thuận';
     }
 }
