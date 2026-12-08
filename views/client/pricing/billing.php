@@ -527,17 +527,24 @@ $latestMethod = $invoices[0]['payment_method'] ?? null;
                                 <td><strong><?= $money($invoice['amount'] ?? 0) ?></strong></td>
                                 <td><?= $esc($methodLabels[$invoice['payment_method'] ?? ''] ?? ($invoice['payment_method'] ?? '—')) ?></td>
                                 <td><span class="bill-status <?= $esc($statusClass) ?>"><?= $esc($statusText) ?></span></td>
-                                <?php if ($status === 'refunded'): ?>
-                                    <a class="bill-btn"
-                                        href="<?= $esc(url('checkoutSuccess', ['id' => $invoiceId])) ?>">
-                                        Xem thông báo hoàn tiền
-                                    </a>
-                                <?php else: ?>
-                                    <a class="bill-btn"
-                                        href="<?= $esc(url('billing/invoice', ['id' => $invoiceId])) ?>">
-                                        Xem / Tải PDF
-                                    </a>
-                                <?php endif; ?>
+                                <td>
+                                    <?php if ($status === 'processing'): ?>
+                                        <a class="bill-btn"
+                                            href="<?= $esc(url('checkoutSuccess', ['id' => $invoiceId])) ?>">
+                                            Thanh toán
+                                        </a>
+                                    <?php elseif ($status === 'refunded'): ?>
+                                        <a class="bill-btn"
+                                            href="<?= $esc(url('checkoutSuccess', ['id' => $invoiceId])) ?>">
+                                            Xem thông báo hoàn tiền
+                                        </a>
+                                    <?php else: ?>
+                                        <a class="bill-btn"
+                                            href="<?= $esc(url('billing/invoice', ['id' => $invoiceId])) ?>">
+                                            Xem / Tải PDF
+                                        </a>
+                                    <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

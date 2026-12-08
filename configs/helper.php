@@ -198,3 +198,20 @@ if (!function_exists('salary_range')) {
         return 'Thỏa thuận';
     }
 }
+
+
+if (!function_exists('unread_notifications')) {
+    /** Số thông báo chưa đọc của người dùng đang đăng nhập (dùng cho chuông trên menu). */
+    function unread_notifications(): int
+    {
+        static $cache = null;
+        if ($cache !== null) return $cache;
+        $uid = (int) (auth()['id'] ?? 0);
+        if ($uid <= 0) return $cache = 0;
+        try {
+            return $cache = (new Notification())->unreadCount($uid);
+        } catch (Throwable $e) {
+            return $cache = 0;
+        }
+    }
+}

@@ -487,7 +487,19 @@ $primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV với AI' : 'Đ�
                 <?php elseif ($isFailed): ?>
                     <a class="cs-btn primary" href="<?= $esc(url('pricing')) ?>">Thử thanh toán lại <span>→</span></a>
                 <?php else: ?>
-                    <a class="cs-btn primary" href="<?= $esc(url('billing/invoice', ['id' => (int) ($invoice['id'] ?? 0)])) ?>">Xem hoá đơn <span>→</span></a>
+                    <?php $invId = (int) ($invoice['id'] ?? 0); ?>
+                    <form method="post" action="<?= $esc(url('checkout/pay')) ?>" style="display:inline">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="id" value="<?= $invId ?>">
+                        <button type="submit" class="cs-btn primary" style="border:0;cursor:pointer;font:inherit">Thanh toán ngay <span>→</span></button>
+                    </form>
+                    <form method="post" action="<?= $esc(url('checkout/cancel')) ?>" style="display:inline"
+                          onsubmit="return confirm('Huỷ giao dịch này?');">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="id" value="<?= $invId ?>">
+                        <button type="submit" class="cs-btn" style="cursor:pointer;font:inherit">Huỷ giao dịch</button>
+                    </form>
+                    <a class="cs-btn" href="<?= $esc(url('billing/invoice', ['id' => $invId])) ?>">Xem hoá đơn</a>
                 <?php endif; ?>
                 <a class="cs-btn" href="<?= $esc(url('billing')) ?>">Về trang gói &amp; hoá đơn</a>
             </div>

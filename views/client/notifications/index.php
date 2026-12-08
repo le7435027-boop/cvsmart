@@ -23,8 +23,11 @@ $billingUrl = url('billing');
 $jobsUrl = url('jobs');
 $registerUrl = url('register');
 $dashboardUrl = $roleCode === 'recruiter' ? url('recruiter/dashboard') : url('candidate/dashboard');
+$applicationsUrl = $roleCode === 'recruiter' ? url('recruiter/jobs') : url('candidate/applications');
+$myJobsUrl = url('recruiter/jobs');
+$postJobUrl = url('recruiter/jobs/create');
 
-$detectNotification = static function (array $item) use ($billingUrl, $jobsUrl, $dashboardUrl): array {
+$detectNotification = static function (array $item) use ($billingUrl, $jobsUrl, $dashboardUrl, $applicationsUrl, $myJobsUrl, $postJobUrl): array {
     $title = mb_strtolower((string) ($item['title'] ?? ''), 'UTF-8');
     $body = mb_strtolower((string) ($item['body'] ?? ''), 'UTF-8');
     $haystack = $title . ' ' . $body;
@@ -73,6 +76,34 @@ $detectNotification = static function (array $item) use ($billingUrl, $jobsUrl, 
             $jobId = (int) $match[1];
         }
         $target = $jobId > 0 ? url('jobs/show', ['id' => $jobId]) : $jobsUrl;
+    } elseif (str_contains($haystack, 'phỏng vấn')) {
+        $type = 'interview';
+        $label = 'Lịch phỏng vấn';
+        $icon = '📅';
+        $tone = 'blue';
+        $target = $applicationsUrl;
+    } elseif (
+        str_contains($haystack, 'ứng viên mới') ||
+        str_contains($haystack, 'hồ sơ ứng tuyển') ||
+        str_contains($haystack, 'hồ sơ mới')
+    ) {
+        $type = 'application';
+        $label = 'Hồ sơ ứng tuyển';
+        $icon = '📄';
+        $tone = 'purple';
+        $target = $applicationsUrl;
+    } elseif (str_contains($haystack, 'tin tuyển dụng')) {
+        $type = 'jobpost';
+        $label = 'Tin tuyển dụng';
+        $icon = '📢';
+        $tone = 'blue';
+        $target = $myJobsUrl;
+    } elseif (str_contains($haystack, 'đã được duyệt')) {
+        $type = 'account';
+        $label = 'Tài khoản';
+        $icon = '✅';
+        $tone = 'green';
+        $target = $postJobUrl;
     } elseif (
         str_contains($haystack, 'đăng ký') ||
         str_contains($haystack, 'dang ky') ||
@@ -670,7 +701,7 @@ $visibleNotifications = array_values(array_filter($notifications, static functio
                             <?php endif; ?>
                             <div class="noti-item-bottom">
                                 <span class="noti-time" title="<?= $esc($fullTime) ?>">◷ <?= $esc($timeLabel) ?></span>
-                                <a class="noti-open" href="<?= $esc($target) ?>">
+                                <a class="noti-open" href="<?= $esc($target) ?>" data-noti-id="<?= (int) ($notification['id'] ?? 0) ?>" data-unread="<?= $isRead ? '0' : '1' ?>">
                                     <?= $meta['type'] === 'billing' ? 'Xem gói & hóa đơn →' : ($meta['type'] === 'job' ? 'Xem việc làm →' : 'Xem chi tiết →') ?>
                                 </a>
                                 <?php if (!$isRead): ?>
@@ -690,3 +721,17 @@ $visibleNotifications = array_values(array_filter($notifications, static functio
 
     <p class="noti-footer-note">Thông báo chỉ hiển thị với tài khoản đã đăng nhập. Vui lòng không chia sẻ thông tin đăng nhập hoặc dữ liệu thanh toán của bạn.</p>
 </div>
+
+<script>
+// Bấm "Xem chi tiết" thì tự đánh dấu thông báo đã đọc (không chặn việc chuyển trang).
+document.querySelectorAll('.noti-open[data-unread="1"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+        if (!navigator.sendBeacon) return;
+        var fd = new FormData();
+        fd.append('_token', <?= json_encode(csrf_token()) ?>);
+        fd.append('id', a.dataset.notiId);
+        fd.append('ajax', '1');
+        navigator.sendBeacon(<?= json_encode(url('notifications/read')) ?>, fd);
+    });
+});
+</script>

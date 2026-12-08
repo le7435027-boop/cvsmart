@@ -19,6 +19,9 @@ class NotificationController extends Controller
     public function markRead()
     {
         (new Notification())->markRead($this->intInput('id'), $this->userId());
+        if ($this->input('ajax')) {
+            $this->json(['ok' => true]);
+        }
         $this->back('notifications');
     }
 

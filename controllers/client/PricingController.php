@@ -112,6 +112,37 @@ class PricingController extends Controller
             $this->forbidden('Tài khoản của bạn không thể mua gói này.');
         }
     }
+    // POST: xác nhận đã thanh toán (giả lập cổng thanh toán) → hoá đơn success, kích hoạt gói
+    public function pay()
+    {
+        $invoice = (new Invoice())->detail($this->intInput('id'), $this->userId());
+        if (!$invoice) {
+            $this->notFound('Hoá đơn không tồn tại.');
+        }
+        $ref = 'SIM-' . strtoupper(bin2hex(random_bytes(4)));
+        if ((new Invoice())->markSuccess((int) $invoice['id'], $ref)) {
+            flash('success', 'Thanh toán thành công. Gói đã được kích hoạt.');
+        } else {
+            flash('error', 'Hoá đơn này không còn ở trạng thái chờ thanh toán.');
+        }
+        $this->redirect('checkoutSuccess', ['id' => $invoice['id']]);
+    }
+
+    // POST: người dùng huỷ giao dịch đang chờ → hoá đơn failed
+    public function cancelPayment()
+    {
+        $invoice = (new Invoice())->detail($this->intInput('id'), $this->userId());
+        if (!$invoice) {
+            $this->notFound('Hoá đơn không tồn tại.');
+        }
+        if ((new Invoice())->markFailed((int) $invoice['id'], 'Người dùng huỷ thanh toán')) {
+            flash('success', 'Đã huỷ giao dịch.');
+        } else {
+            flash('error', 'Chỉ huỷ được hoá đơn đang chờ thanh toán.');
+        }
+        $this->redirect('checkoutSuccess', ['id' => $invoice['id']]);
+    }
+
     // Trang kết quả thanh toán
     public function checkoutSuccess()
     {

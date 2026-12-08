@@ -102,6 +102,12 @@ class User extends BaseModel
         });
     }
 
+    /** Cập nhật chức danh của nhà tuyển dụng (bảng recruiter_profiles). */
+    public function setRecruiterJobTitle(int $userId, ?string $title): void
+    {
+        $this->run("UPDATE recruiter_profiles SET job_title = ? WHERE user_id = ?", [$title, $userId]);
+    }
+
     public function touchLogin(int $id): void
     {
         $this->run("UPDATE users SET last_login_at = ? WHERE id = ?", [date('Y-m-d H:i:s'), $id]);
