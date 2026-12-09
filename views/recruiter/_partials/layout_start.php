@@ -10,6 +10,7 @@ $rcAction = $_GET['action'] ?? '';
 $rcNav = [
     ['recruiter/dashboard',        'bi-grid-1x2',        'Tổng quan',          ['recruiter/dashboard']],
     ['recruiter/jobs',             'bi-briefcase',       'Tin tuyển dụng',     ['recruiter/jobs', 'recruiter/pipeline', 'recruiter/applications/show']],
+    ['recruiter/applications',     'bi-inboxes',         'Hồ sơ ứng tuyển',    ['recruiter/applications']],
     ['recruiter/jobs/create',      'bi-plus-square',     'Đăng tin mới',       ['recruiter/jobs/create', 'recruiter/jobs/edit']],
     ['recruiter/candidates',       'bi-search',          'Tìm ứng viên',       ['recruiter/candidates', 'recruiter/candidates/show']],
     ['recruiter/candidates/saved', 'bi-bookmark-heart',  'Ứng viên đã lưu',    ['recruiter/candidates/saved']],

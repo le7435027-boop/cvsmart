@@ -150,6 +150,80 @@ class Application extends BaseModel
         return $stages;
     }
 
+    /**
+     * Danh sách hồ sơ ứng tuyển vào MỌI tin của nhà tuyển dụng, có lọc + phân trang.
+     * $f: q (tên/chức danh/email/tên tin), job_id, stage_id, min_ats, sort (newest|oldest|ats|rating)
+     */
+    public function listForRecruiter(int $recruiterId, array $f = [], int $page = 1): array
+    {
+        $where  = ['j.recruiter_id = ?'];
+        $params = [$recruiterId];
+
+        $q = trim((string) ($f['q'] ?? ''));
+        if ($q !== '') {
+            $where[] = '(u.full_name LIKE ? OR u.email LIKE ? OR cp.headline LIKE ? OR j.title LIKE ?)';
+            array_push($params, "%$q%", "%$q%", "%$q%", "%$q%");
+        }
+        if (!empty($f['job_id']))   { $where[] = 'a.job_id = ?';   $params[] = (int) $f['job_id']; }
+        if (!empty($f['stage_id'])) { $where[] = 'a.stage_id = ?'; $params[] = (int) $f['stage_id']; }
+        if (isset($f['min_ats']) && $f['min_ats'] !== '' && is_numeric($f['min_ats'])) {
+            $where[] = 'a.ats_score >= ?';
+            $params[] = (int) $f['min_ats'];
+        }
+
+        $order = match ($f['sort'] ?? 'newest') {
+            'oldest' => 'a.applied_at ASC, a.id ASC',
+            'ats'    => 'a.ats_score IS NULL, a.ats_score DESC, a.applied_at DESC',
+            'rating' => 'a.rating IS NULL, a.rating DESC, a.applied_at DESC',
+            default  => 'a.applied_at DESC, a.id DESC',
+        };
+
+        $sql = "SELECT a.id, a.job_id, a.stage_id, a.ats_score, a.rating, a.applied_at,
+                       j.title AS job_title, j.job_code,
+                       u.id AS candidate_id, u.full_name, u.email, u.avatar_url,
+                       cp.headline, cp.current_company, cp.years_experience,
+                       s.code AS stage_code, s.name AS stage_name
+                FROM applications a
+                JOIN jobs j ON j.id = a.job_id
+                JOIN users u ON u.id = a.candidate_id
+                LEFT JOIN candidate_profiles cp ON cp.user_id = u.id
+                JOIN pipeline_stages s ON s.id = a.stage_id
+                WHERE " . implode(' AND ', $where) . "
+                ORDER BY $order";
+
+        return $this->paginate($sql, $params, $page);
+    }
+
+    /** Số hồ sơ theo từng giai đoạn (có thể giới hạn theo một tin) → [stage_id => số hồ sơ]. */
+    public function stageCountsForRecruiter(int $recruiterId, int $jobId = 0): array
+    {
+        $sql    = "SELECT a.stage_id, COUNT(*) AS n
+                   FROM applications a JOIN jobs j ON j.id = a.job_id
+                   WHERE j.recruiter_id = ?";
+        $params = [$recruiterId];
+        if ($jobId > 0) { $sql .= ' AND a.job_id = ?'; $params[] = $jobId; }
+        $sql .= ' GROUP BY a.stage_id';
+
+        $out = [];
+        foreach ($this->fetchAll($sql, $params) as $r) {
+            $out[(int) $r['stage_id']] = (int) $r['n'];
+        }
+        return $out;
+    }
+
+    /** Các tin của nhà tuyển dụng kèm số hồ sơ (cho ô chọn tin trong bộ lọc). */
+    public function jobOptionsForRecruiter(int $recruiterId): array
+    {
+        return $this->fetchAll(
+            "SELECT j.id, j.title, j.job_code, COUNT(a.id) AS total
+             FROM jobs j LEFT JOIN applications a ON a.job_id = j.id
+             WHERE j.recruiter_id = ?
+             GROUP BY j.id, j.title, j.job_code
+             ORDER BY j.id DESC",
+            [$recruiterId]
+        );
+    }
+
     /** Chuyển giai đoạn. Tự cập nhật hired_count của tin và gửi thông báo cho ứng viên. */
     public function moveStage(int $id, int $stageId, int $recruiterId): bool
     {
