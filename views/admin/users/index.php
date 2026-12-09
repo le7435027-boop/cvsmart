@@ -1,36 +1,53 @@
 <?php
 /**
  * View: admin/users/index
- * Dữ liệu dự kiến từ controller: $filters, $result, $roles
+ * Dữ liệu từ controller: $filters (role, status, q), $result (data, total, page, pages), $roles
  */
-$viewTitle = 'Index';
-$viewVariables = ['filters', 'result', 'roles'];
-$escapeView = static function ($value): string {
-    if (function_exists('e')) return e((string) $value);
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-};
+require dirname(__DIR__) . '/_partials/layout_start.php';
+
+$roleOptions = [];
+foreach ($roles as $r) $roleOptions[$r['code']] = $r['name'] . ' (' . $r['total'] . ')';
+$params = array_filter($filters, fn($v) => $v !== null && $v !== '');
 ?>
-<div class="col-12">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0"><?= $escapeView($viewTitle) ?></h2>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <p class="text-muted mb-3">View đã được khởi tạo. Bạn có thể bổ sung giao diện và xử lý hiển thị tại đây.</p>
-            <?php if ($viewVariables): ?>
-                <div class="list-group list-group-flush">
-                    <?php foreach ($viewVariables as $variable): ?>
-                        <div class="list-group-item px-0">
-                            <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
-                            <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
+
+<form method="get" class="ad-bar">
+    <input type="hidden" name="action" value="admin/users">
+    <label class="ad-field grow"><span>Tìm kiếm</span><input type="text" name="q" value="<?= e($filters['q']) ?>" placeholder="Tên, email hoặc mã người dùng"></label>
+    <?php ad_select('role', 'Vai trò', $roleOptions, $filters['role'], true); ?>
+    <?php ad_select('status', 'Trạng thái', ['active' => 'Hoạt động', 'unverified' => 'Chờ xác minh', 'locked' => 'Bị khoá'], $filters['status'], true); ?>
+    <button class="ad-btn main">Lọc</button>
+    <a class="ad-btn" href="<?= e(url('admin/users')) ?>">Xoá lọc</a>
+</form>
+
+<p><?= (int) $result['total'] ?> người dùng</p>
+
+<?php if (!$result['data']): ?>
+    <div class="ad-empty">Không có người dùng phù hợp.</div>
+<?php else: ?>
+    <div class="ad-table-wrap">
+        <table>
+            <tr><th>Người dùng</th><th>Vai trò</th><th>Gói</th><th>Trạng thái</th><th>Ngày tạo</th><th>Đăng nhập cuối</th><th></th></tr>
+            <?php foreach ($result['data'] as $u): ?>
+                <tr>
+                    <td><?= e($u['full_name']) ?><small><?= e($u['email']) ?> · <?= e($u['user_code']) ?></small></td>
+                    <td><?= e($u['role_name']) ?></td>
+                    <td><?= e($u['plan_name'] ?? '—') ?></td>
+                    <td><?= ad_badge($u['status']) ?><?php if ($u['note']): ?><small><?= e($u['note']) ?></small><?php endif; ?></td>
+                    <td><?= e(date('d/m/Y', strtotime($u['created_at']))) ?></td>
+                    <td><?= $u['last_login_at'] ? e(date('d/m/Y H:i', strtotime($u['last_login_at']))) : '—' ?></td>
+                    <td>
+                        <div class="ad-actions">
+                            <a class="ad-btn" href="<?= e(url('admin/users/show', ['id' => $u['id']])) ?>">Chi tiết</a>
+                            <?php if ($u['role_code'] === 'recruiter' && $u['status'] === 'unverified'): ?>
+                                <?php ad_button('admin/users/approve', ['id' => $u['id']], 'Duyệt', '', 'main'); ?>
+                            <?php endif; ?>
                         </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="mb-0">Chưa có dữ liệu controller cần hiển thị cho view này.</p>
-            <?php endif; ?>
-        </div>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
     </div>
-</div>
+    <?php ad_pager($result, 'admin/users', $params); ?>
+<?php endif; ?>
+
+<?php require dirname(__DIR__) . '/_partials/layout_end.php'; ?>

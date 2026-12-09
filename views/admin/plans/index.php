@@ -1,36 +1,39 @@
 <?php
 /**
  * View: admin/plans/index
- * Dữ liệu dự kiến từ controller: $plans
+ * Dữ liệu từ controller: $plans
  */
-$viewTitle = 'Index';
-$viewVariables = ['plans'];
-$escapeView = static function ($value): string {
-    if (function_exists('e')) return e((string) $value);
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-};
+require dirname(__DIR__) . '/_partials/layout_start.php';
 ?>
-<div class="col-12">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0"><?= $escapeView($viewTitle) ?></h2>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <p class="text-muted mb-3">View đã được khởi tạo. Bạn có thể bổ sung giao diện và xử lý hiển thị tại đây.</p>
-            <?php if ($viewVariables): ?>
-                <div class="list-group list-group-flush">
-                    <?php foreach ($viewVariables as $variable): ?>
-                        <div class="list-group-item px-0">
-                            <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
-                            <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
+
+<p><a class="ad-btn main" href="<?= e(url('admin/plans/create')) ?>">Thêm gói dịch vụ</a></p>
+
+<?php if (!$plans): ?>
+    <div class="ad-empty">Chưa có gói dịch vụ.</div>
+<?php else: ?>
+    <div class="ad-table-wrap">
+        <table>
+            <tr><th>Gói</th><th>Đối tượng</th><th>Loại</th><th class="num">Thời hạn</th><th class="num">Giá niêm yết</th><th class="num">Giá bán</th><th class="num">Seat</th><th>Trạng thái</th><th></th></tr>
+            <?php foreach ($plans as $p): ?>
+                <tr>
+                    <td><?= e($p['name']) ?><small><?= e($p['code']) ?></small></td>
+                    <td><?= e(ad_label($p['audience'])) ?></td>
+                    <td><?= e(ad_label($p['product_type'])) ?></td>
+                    <td class="num"><?= $p['duration_months'] ? (int) $p['duration_months'] . ' tháng' : '—' ?></td>
+                    <td class="num"><?= e(money($p['list_price'])) ?></td>
+                    <td class="num"><?= e(money($p['sale_price'])) ?></td>
+                    <td class="num"><?= e($p['seats'] ?? '—') ?></td>
+                    <td><?= $p['is_active'] ? ad_badge('active') : ad_badge('draft') ?></td>
+                    <td>
+                        <div class="ad-actions">
+                            <a class="ad-btn" href="<?= e(url('admin/plans/edit', ['id' => $p['id']])) ?>">Sửa</a>
+                            <?php ad_button('admin/plans/delete', ['id' => $p['id']], 'Xoá', 'Xoá gói này? Gói đã có giao dịch sẽ chuyển sang ngừng bán.', 'danger'); ?>
                         </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="mb-0">Chưa có dữ liệu controller cần hiển thị cho view này.</p>
-            <?php endif; ?>
-        </div>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
     </div>
-</div>
+<?php endif; ?>
+
+<?php require dirname(__DIR__) . '/_partials/layout_end.php'; ?>

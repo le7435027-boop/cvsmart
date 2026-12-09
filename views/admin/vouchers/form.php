@@ -1,36 +1,29 @@
 <?php
 /**
- * View: admin/vouchers/form
- * Dữ liệu dự kiến từ controller: $voucher
+ * View: admin/vouchers/form (thêm / sửa)
+ * Dữ liệu từ controller: $voucher (null khi thêm mới)
  */
-$viewTitle = 'Form';
-$viewVariables = ['voucher'];
-$escapeView = static function ($value): string {
-    if (function_exists('e')) return e((string) $value);
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-};
+require dirname(__DIR__) . '/_partials/layout_start.php';
+
+$v      = $voucher ?? [];
+$active = errors() ? !empty(old('is_active')) : (bool) ($v['is_active'] ?? 1);
+$expiry = old('expires_at', isset($v['expires_at']) ? substr($v['expires_at'], 0, 10) : '');
 ?>
-<div class="col-12">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0"><?= $escapeView($viewTitle) ?></h2>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <p class="text-muted mb-3">View đã được khởi tạo. Bạn có thể bổ sung giao diện và xử lý hiển thị tại đây.</p>
-            <?php if ($viewVariables): ?>
-                <div class="list-group list-group-flush">
-                    <?php foreach ($viewVariables as $variable): ?>
-                        <div class="list-group-item px-0">
-                            <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
-                            <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="mb-0">Chưa có dữ liệu controller cần hiển thị cho view này.</p>
-            <?php endif; ?>
-        </div>
-    </div>
-</div>
+
+<p><a href="<?= e(url('admin/vouchers')) ?>">← Danh sách mã giảm giá</a></p>
+<?php ad_errors(); ?>
+
+<form method="post" action="<?= e(url($voucher ? 'admin/vouchers/update' : 'admin/vouchers/store')) ?>" class="ad-form">
+    <?= csrf_field() ?>
+    <?php if ($voucher): ?><input type="hidden" name="id" value="<?= (int) $voucher['id'] ?>"><?php endif; ?>
+
+    <?php ad_field('code', 'Mã giảm giá', old('code', $v['code'] ?? '')); ?>
+    <?php ad_field('discount_amount', 'Số tiền giảm (₫)', old('discount_amount', $v['discount_amount'] ?? ''), 'number', 'min="1"'); ?>
+    <?php ad_field('audience_note', 'Đối tượng áp dụng', old('audience_note', $v['audience_note'] ?? '')); ?>
+    <?php ad_field('expires_at', 'Ngày hết hạn (để trống nếu không giới hạn)', $expiry, 'date'); ?>
+    <label class="ad-field ad-check full"><input type="checkbox" name="is_active" value="1" <?= $active ? 'checked' : '' ?>> Đang bật</label>
+
+    <div class="full"><button class="ad-btn main"><?= $voucher ? 'Lưu thay đổi' : 'Thêm mã' ?></button></div>
+</form>
+
+<?php require dirname(__DIR__) . '/_partials/layout_end.php'; ?>

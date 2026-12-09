@@ -1,36 +1,41 @@
 <?php
 /**
  * View: admin/catalog/industries
- * Dữ liệu dự kiến từ controller: $industries
+ * Dữ liệu từ controller: $industries (id, name)
  */
-$viewTitle = 'Industries';
-$viewVariables = ['industries'];
-$escapeView = static function ($value): string {
-    if (function_exists('e')) return e((string) $value);
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-};
+require dirname(__DIR__) . '/_partials/layout_start.php';
 ?>
-<div class="col-12">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0"><?= $escapeView($viewTitle) ?></h2>
+
+<?php ad_errors(); ?>
+
+<h2>Thêm ngành nghề</h2>
+<form method="post" action="<?= e(url('admin/industries/save')) ?>" class="ad-bar">
+    <?= csrf_field() ?>
+    <label class="ad-field"><span>Tên ngành</span><input type="text" name="name" required maxlength="100"></label>
+    <button class="ad-btn main">Thêm</button>
+</form>
+
+<h2>Danh sách (<?= count($industries) ?>)</h2>
+<?php if (!$industries): ?>
+    <div class="ad-empty">Chưa có ngành nghề.</div>
+<?php else: ?>
+    <div class="ad-table-wrap">
+        <table>
+            <?php foreach ($industries as $i): ?>
+                <tr>
+                    <td>
+                        <form method="post" action="<?= e(url('admin/industries/save')) ?>" class="ad-inline">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="id" value="<?= (int) $i['id'] ?>">
+                            <input type="text" name="name" value="<?= e($i['name']) ?>" required maxlength="100">
+                            <button class="ad-btn">Lưu</button>
+                        </form>
+                    </td>
+                    <td class="num"><?php ad_button('admin/industries/delete', ['id' => $i['id']], 'Xoá', 'Xoá ngành này?', 'danger'); ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
     </div>
-    <div class="card">
-        <div class="card-body">
-            <p class="text-muted mb-3">View đã được khởi tạo. Bạn có thể bổ sung giao diện và xử lý hiển thị tại đây.</p>
-            <?php if ($viewVariables): ?>
-                <div class="list-group list-group-flush">
-                    <?php foreach ($viewVariables as $variable): ?>
-                        <div class="list-group-item px-0">
-                            <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
-                            <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="mb-0">Chưa có dữ liệu controller cần hiển thị cho view này.</p>
-            <?php endif; ?>
-        </div>
-    </div>
-</div>
+<?php endif; ?>
+
+<?php require dirname(__DIR__) . '/_partials/layout_end.php'; ?>
