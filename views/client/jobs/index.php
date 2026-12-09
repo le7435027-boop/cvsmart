@@ -85,28 +85,30 @@ $detailText = static function ($value) use ($e): string {
     $value = trim((string) ($value ?? ''));
     return $value === '' ? '<span class="jobs-detail-muted">Nhà tuyển dụng chưa cập nhật nội dung này.</span>' : nl2br($e($value));
 };
+// Ứng viên đã đăng nhập: dùng chung khung (sidebar/topbar) của không gian ứng viên.
+$jobsEmbed = !empty($me) && ($me['role_code'] ?? '') === 'candidate';
 $flashSuccess = function_exists('flash') ? flash('success') : null;
 $flashError = function_exists('flash') ? flash('error') : null;
 ?>
 
 <style>
-    body:has(.jobs-index-page) {
+    body:has(.jobs-index-page:not(.jobs-embedded)) {
         background: #f8f7ff;
         color: #171d32;
     }
 
-    body:has(.jobs-index-page)>nav,
-    body:has(.jobs-index-page) .container>h1 {
+    body:has(.jobs-index-page:not(.jobs-embedded))>nav,
+    body:has(.jobs-index-page:not(.jobs-embedded)) .container>h1 {
         display: none !important;
     }
 
-    body:has(.jobs-index-page) .container {
+    body:has(.jobs-index-page:not(.jobs-embedded)) .container {
         width: 100%;
         max-width: 100% !important;
         padding: 0 !important;
     }
 
-    body:has(.jobs-index-page) .container>.row {
+    body:has(.jobs-index-page:not(.jobs-embedded)) .container>.row {
         margin: 0;
     }
 
@@ -985,10 +987,23 @@ $flashError = function_exists('flash') ? flash('error') : null;
         .jobs-detail-skill-groups,.jobs-detail-info-grid { grid-template-columns:1fr; }
     }
 
+    /* Nhúng trong khung ứng viên (rc-main) */
+    .jobs-embedded { min-height: 0; font-family: inherit; }
+    .jobs-embedded .jobs-shell { display: block; min-height: 0; }
+    .jobs-embedded .jobs-content { padding: 0; max-width: none; margin: 0; }
+    .jobs-embedded .jobs-breadcrumb { display: none; }
 </style>
 
-<div class="jobs-index-page">
+<?php
+if ($jobsEmbed) {
+    $cdTitle = 'Việc làm phù hợp';
+    $cdSubtitle = '';
+    require __DIR__ . '/../../candidate/_partials/layout_start.php';
+}
+?>
+<div class="jobs-index-page<?= $jobsEmbed ? ' jobs-embedded' : '' ?>">
     <div class="jobs-shell">
+        <?php if (!$jobsEmbed): ?>
         <aside class="jobs-sidebar">
             <a class="jobs-brand" href="<?= $e($dashboardUrl) ?>">
                 <span class="jobs-brand-logo">C</span>
@@ -1013,8 +1028,10 @@ $flashError = function_exists('flash') ? flash('error') : null;
                 <a class="jobs-upgrade" href="<?= $e($pricingUrl) ?>">♙ Gói Pro Candidate</a>
             </div>
         </aside>
+        <?php endif; ?>
 
         <main class="jobs-main">
+            <?php if (!$jobsEmbed): ?>
             <header class="jobs-topbar">
                 <form class="jobs-global-search" method="get" action="<?= $e($jobsUrl) ?>">
                     <span>⌕</span>
@@ -1030,6 +1047,7 @@ $flashError = function_exists('flash') ? flash('error') : null;
                     </div>
                 </div>
             </header>
+            <?php endif; ?>
 
             <div class="jobs-content">
                 <div class="jobs-breadcrumb">
@@ -1272,3 +1290,4 @@ $flashError = function_exists('flash') ? flash('error') : null;
         </main>
     </div>
 </div>
+<?php if ($jobsEmbed) require __DIR__ . '/../../candidate/_partials/layout_end.php'; ?>

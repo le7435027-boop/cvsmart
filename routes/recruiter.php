@@ -15,7 +15,6 @@ return [
 
     // Pipeline & hồ sơ ứng tuyển
     'recruiter/pipeline'             => route(RecruiterPipelineController::class, 'board', 'recruiter'),
-    'recruiter/applications'         => route(RecruiterApplicationController::class, 'index', 'recruiter'),
     'recruiter/applications/show'    => route(RecruiterPipelineController::class, 'show', 'recruiter'),
     'recruiter/applications/move'    => route(RecruiterPipelineController::class, 'move', 'recruiter', 'POST'),
     'recruiter/applications/rate'    => route(RecruiterPipelineController::class, 'rate', 'recruiter', 'POST'),
