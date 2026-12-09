@@ -53,7 +53,9 @@ class PricingController extends Controller
         flash('success', $invoice['status'] === 'success'
             ? 'Gói đã được kích hoạt.'
             : 'Hoá đơn đã được tạo. Vui lòng hoàn tất thanh toán để kích hoạt gói.');
-        $this->redirect('billing/invoice', ['id' => $invoice['id']]);
+        $this->redirect('checkoutSuccess', [
+            'id' => $invoice['id']
+        ]);
     }
 
     // JSON (POST): kiểm tra mã giảm giá khi nhập ở trang thanh toán
@@ -105,9 +107,58 @@ class PricingController extends Controller
     {
         $role = auth()['role_code'];
         $ok   = ($role === 'candidate' && $plan['audience'] === 'candidate')
-             || ($role === 'recruiter' && in_array($plan['audience'], ['recruiter', 'enterprise'], true));
+            || ($role === 'recruiter' && in_array($plan['audience'], ['recruiter', 'enterprise'], true));
         if (!$ok) {
             $this->forbidden('Tài khoản của bạn không thể mua gói này.');
         }
+    }
+    // POST: xác nhận đã thanh toán (giả lập cổng thanh toán) → hoá đơn success, kích hoạt gói
+    public function pay()
+    {
+        $invoice = (new Invoice())->detail($this->intInput('id'), $this->userId());
+        if (!$invoice) {
+            $this->notFound('Hoá đơn không tồn tại.');
+        }
+        $ref = 'SIM-' . strtoupper(bin2hex(random_bytes(4)));
+        if ((new Invoice())->markSuccess((int) $invoice['id'], $ref)) {
+            flash('success', 'Thanh toán thành công. Gói đã được kích hoạt.');
+        } else {
+            flash('error', 'Hoá đơn này không còn ở trạng thái chờ thanh toán.');
+        }
+        $this->redirect('checkoutSuccess', ['id' => $invoice['id']]);
+    }
+
+    // POST: người dùng huỷ giao dịch đang chờ → hoá đơn failed
+    public function cancelPayment()
+    {
+        $invoice = (new Invoice())->detail($this->intInput('id'), $this->userId());
+        if (!$invoice) {
+            $this->notFound('Hoá đơn không tồn tại.');
+        }
+        if ((new Invoice())->markFailed((int) $invoice['id'], 'Người dùng huỷ thanh toán')) {
+            flash('success', 'Đã huỷ giao dịch.');
+        } else {
+            flash('error', 'Chỉ huỷ được hoá đơn đang chờ thanh toán.');
+        }
+        $this->redirect('checkoutSuccess', ['id' => $invoice['id']]);
+    }
+
+    // Trang kết quả thanh toán
+    public function checkoutSuccess()
+    {
+        $invoice = (new Invoice())->detail(
+            $this->intInput('id'),
+            $this->userId()
+        );
+
+        if (!$invoice) {
+            $this->notFound('Hoá đơn không tồn tại.');
+        }
+
+        $this->render(
+            'client/pricing/checkoutSuccess',
+            ['invoice' => $invoice],
+            'Kết quả thanh toán'
+        );
     }
 }

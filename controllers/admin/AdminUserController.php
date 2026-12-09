@@ -19,7 +19,7 @@ class AdminUserController extends Controller
         if (!$user) {
             $this->notFound('Người dùng không tồn tại.');
         }
-        unset($user['password_hash']);
+        unset($user['password']);
 
         $data = ['user' => $user];
         if ($user['role_code'] === 'candidate') {
@@ -95,7 +95,7 @@ class AdminUserController extends Controller
         if (!$users->find($id)) {
             $this->notFound('Người dùng không tồn tại.');
         }
-        $users->update($id, ['password_hash' => User::hashPassword($pw)]);
+        $users->update($id, ['password' => $pw]);
         flash('success', 'Đã đặt lại mật khẩu.');
         $this->redirect('admin/users/show', ['id' => $id]);
     }

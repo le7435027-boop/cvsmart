@@ -7,6 +7,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `notifications`;
 DROP TABLE IF EXISTS `subscriptions`;
 DROP TABLE IF EXISTS `invoices`;
+
 DROP TABLE IF EXISTS `vouchers`;
 DROP TABLE IF EXISTS `saved_jobs`;
 DROP TABLE IF EXISTS `saved_candidates`;

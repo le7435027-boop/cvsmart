@@ -1,36 +1,55 @@
 <?php
 /**
  * View: admin/jobs/index
- * Dữ liệu dự kiến từ controller: $filters, $result
+ * Dữ liệu từ controller: $filters (status, q), $result
  */
-$viewTitle = 'Index';
-$viewVariables = ['filters', 'result'];
-$escapeView = static function ($value): string {
-    if (function_exists('e')) return e((string) $value);
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-};
+require dirname(__DIR__) . '/_partials/layout_start.php';
+
+$statuses = ['draft' => 'Nháp', 'open' => 'Đang mở', 'paused' => 'Tạm dừng', 'closed' => 'Đã đóng'];
+$params   = array_filter($filters, fn($v) => $v !== null && $v !== '');
 ?>
-<div class="col-12">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0"><?= $escapeView($viewTitle) ?></h2>
+
+<form method="get" class="ad-bar">
+    <input type="hidden" name="action" value="admin/jobs">
+    <label class="ad-field grow"><span>Tìm kiếm</span><input type="text" name="q" value="<?= e($filters['q']) ?>" placeholder="Tên tin, mã tin hoặc công ty"></label>
+    <?php ad_select('status', 'Trạng thái', $statuses, $filters['status'], true); ?>
+    <button class="ad-btn main">Lọc</button>
+    <a class="ad-btn" href="<?= e(url('admin/jobs')) ?>">Xoá lọc</a>
+</form>
+
+<p><?= (int) $result['total'] ?> tin tuyển dụng</p>
+
+<?php if (!$result['data']): ?>
+    <div class="ad-empty">Không có tin phù hợp.</div>
+<?php else: ?>
+    <div class="ad-table-wrap">
+        <table>
+            <tr><th>Tin tuyển dụng</th><th>Công ty</th><th>Nhà tuyển dụng</th><th class="num">Tuyển</th><th class="num">Ứng viên</th><th>Hạn nộp</th><th>Trạng thái</th></tr>
+            <?php foreach ($result['data'] as $j): ?>
+                <tr>
+                    <td><?= e($j['title']) ?><small><?= e($j['job_code']) ?></small></td>
+                    <td><?= e($j['company_name']) ?></td>
+                    <td><?= e($j['recruiter_name']) ?></td>
+                    <td class="num"><?= (int) $j['hired_count'] ?>/<?= (int) $j['headcount'] ?></td>
+                    <td class="num"><?= (int) $j['applicant_count'] ?></td>
+                    <td><?= e($j['deadline'] ?? '—') ?></td>
+                    <td>
+                        <form method="post" action="<?= e(url('admin/jobs/status')) ?>" class="ad-inline">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="id" value="<?= (int) $j['id'] ?>">
+                            <select name="status">
+                                <?php foreach ($statuses as $value => $label): ?>
+                                    <option value="<?= e($value) ?>" <?= $value === $j['status'] ? 'selected' : '' ?>><?= e($label) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <button class="ad-btn">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
     </div>
-    <div class="card">
-        <div class="card-body">
-            <p class="text-muted mb-3">View đã được khởi tạo. Bạn có thể bổ sung giao diện và xử lý hiển thị tại đây.</p>
-            <?php if ($viewVariables): ?>
-                <div class="list-group list-group-flush">
-                    <?php foreach ($viewVariables as $variable): ?>
-                        <div class="list-group-item px-0">
-                            <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
-                            <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="mb-0">Chưa có dữ liệu controller cần hiển thị cho view này.</p>
-            <?php endif; ?>
-        </div>
-    </div>
-</div>
+    <?php ad_pager($result, 'admin/jobs', $params); ?>
+<?php endif; ?>
+
+<?php require dirname(__DIR__) . '/_partials/layout_end.php'; ?>

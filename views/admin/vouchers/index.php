@@ -1,36 +1,37 @@
 <?php
 /**
  * View: admin/vouchers/index
- * Dữ liệu dự kiến từ controller: $vouchers
+ * Dữ liệu từ controller: $vouchers
  */
-$viewTitle = 'Index';
-$viewVariables = ['vouchers'];
-$escapeView = static function ($value): string {
-    if (function_exists('e')) return e((string) $value);
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-};
+require dirname(__DIR__) . '/_partials/layout_start.php';
 ?>
-<div class="col-12">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0"><?= $escapeView($viewTitle) ?></h2>
-    </div>
-    <div class="card">
-        <div class="card-body">
-            <p class="text-muted mb-3">View đã được khởi tạo. Bạn có thể bổ sung giao diện và xử lý hiển thị tại đây.</p>
-            <?php if ($viewVariables): ?>
-                <div class="list-group list-group-flush">
-                    <?php foreach ($viewVariables as $variable): ?>
-                        <div class="list-group-item px-0">
-                            <div class="fw-semibold mb-2">$<?= $escapeView($variable) ?></div>
-                            <pre class="bg-light border rounded p-3 mb-0 text-wrap"><?=
-                                $escapeView(json_encode($$variable ?? null, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'null')
-                            ?></pre>
+
+<p><a class="ad-btn main" href="<?= e(url('admin/vouchers/create')) ?>">Thêm mã giảm giá</a></p>
+
+<?php if (!$vouchers): ?>
+    <div class="ad-empty">Chưa có mã giảm giá.</div>
+<?php else: ?>
+    <div class="ad-table-wrap">
+        <table>
+            <tr><th>Mã</th><th class="num">Giảm</th><th>Đối tượng</th><th>Hết hạn</th><th>Trạng thái</th><th></th></tr>
+            <?php foreach ($vouchers as $v): ?>
+                <?php $expired = $v['expires_at'] && strtotime($v['expires_at']) < time(); ?>
+                <tr>
+                    <td><?= e($v['code']) ?></td>
+                    <td class="num"><?= e(money($v['discount_amount'])) ?></td>
+                    <td><?= e($v['audience_note'] ?? '—') ?></td>
+                    <td><?= $v['expires_at'] ? e(date('d/m/Y', strtotime($v['expires_at']))) : 'Không giới hạn' ?></td>
+                    <td><?= $expired ? ad_badge('expired') : ($v['is_active'] ? ad_badge('active') : ad_badge('draft')) ?></td>
+                    <td>
+                        <div class="ad-actions">
+                            <a class="ad-btn" href="<?= e(url('admin/vouchers/edit', ['id' => $v['id']])) ?>">Sửa</a>
+                            <?php ad_button('admin/vouchers/delete', ['id' => $v['id']], 'Xoá', 'Xoá mã này? Mã đã được dùng sẽ chỉ bị tắt.', 'danger'); ?>
                         </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="mb-0">Chưa có dữ liệu controller cần hiển thị cho view này.</p>
-            <?php endif; ?>
-        </div>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
     </div>
-</div>
+<?php endif; ?>
+
+<?php require dirname(__DIR__) . '/_partials/layout_end.php'; ?>
