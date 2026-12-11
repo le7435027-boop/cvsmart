@@ -1,6 +1,6 @@
 <?php
 
-/** Số liệu cho dashboard (dùng các VIEW có sẵn trong CSDL: v_revenue_by_plan, v_job_progress, v_pipeline_board). */
+/** Số liệu cho dashboard. */
 class Stats extends BaseModel
 {
     // ---------- Admin ----------
@@ -16,7 +16,12 @@ class Stats extends BaseModel
                 "SELECT COUNT(*) FROM users u JOIN roles r ON r.id = u.role_id WHERE r.code = 'recruiter' AND u.status = 'unverified'"
             ),
             'processing_invoices' => (int) $this->fetchValue("SELECT COUNT(*) FROM invoices WHERE status = 'processing'"),
-            'revenue_by_plan'  => $this->fetchAll("SELECT * FROM v_revenue_by_plan ORDER BY doanh_thu DESC"),
+            'revenue_by_plan'  => $this->fetchAll(
+                "SELECT p.name AS plan, p.audience, COUNT(*) AS so_giao_dich, SUM(i.amount) AS doanh_thu
+                 FROM invoices i JOIN subscription_plans p ON p.id = i.plan_id
+                 WHERE i.status = 'success'
+                 GROUP BY p.id ORDER BY doanh_thu DESC"
+            ),
             'revenue_by_month' => $this->fetchAll(
                 "SELECT DATE_FORMAT(created_at, '%Y-%m') AS month, SUM(amount) AS revenue, COUNT(*) AS invoices
                  FROM invoices WHERE status = 'success'
@@ -50,7 +55,10 @@ class Stats extends BaseModel
                 [$recruiterId]
             ),
             'job_progress' => $this->fetchAll(
-                "SELECT vp.* FROM v_job_progress vp JOIN jobs j ON j.job_code = vp.job_code
+                "SELECT j.job_code, j.title, j.status, j.hired_count, j.headcount,
+                        ROUND(100.0 * j.hired_count / j.headcount) AS pct_tuyen_xong,
+                        (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS so_ung_vien
+                 FROM jobs j
                  WHERE j.recruiter_id = ? ORDER BY j.created_at DESC",
                 [$recruiterId]
             ),

@@ -1,6 +1,5 @@
 -- CVSmart AI database - phiên bản MySQL / MariaDB (phpMyAdmin)
-CREATE DATABASE IF NOT EXISTS `cvsmart` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `cvsmart`;
+
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -35,9 +34,6 @@ DROP TABLE IF EXISTS `companies`;
 DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `subscription_plans`;
 DROP TABLE IF EXISTS `roles`;
-DROP VIEW IF EXISTS `v_pipeline_board`;
-DROP VIEW IF EXISTS `v_revenue_by_plan`;
-DROP VIEW IF EXISTS `v_job_progress`;
 
 CREATE TABLE `roles` (
   `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -409,26 +405,7 @@ CREATE TABLE `cover_letters` (
   FOREIGN KEY (`job_id`) REFERENCES `jobs`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE VIEW v_pipeline_board AS
-SELECT j.job_code, j.title AS job_title, s.name AS stage, u.full_name AS candidate,
-       cp.headline, cp.current_company, a.ats_score, a.rating
-FROM applications a
-JOIN jobs j ON j.id = a.job_id
-JOIN pipeline_stages s ON s.id = a.stage_id
-JOIN users u ON u.id = a.candidate_id
-LEFT JOIN candidate_profiles cp ON cp.user_id = u.id;
-CREATE VIEW v_revenue_by_plan AS
-SELECT p.name AS plan, p.audience, COUNT(*) AS so_giao_dich, SUM(i.amount) AS doanh_thu
-FROM invoices i JOIN subscription_plans p ON p.id = i.plan_id
-WHERE i.status = 'success'
-GROUP BY p.id;
-CREATE VIEW v_job_progress AS
-SELECT j.job_code, j.title, j.status, j.hired_count, j.headcount,
-       ROUND(100.0 * j.hired_count / j.headcount) AS pct_tuyen_xong,
-       (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS so_ung_vien
-FROM jobs j;
 
-SET FOREIGN_KEY_CHECKS = 1;
 
 -- Dữ liệu bảng roles
 INSERT INTO `roles` (`id`, `code`, `name`) VALUES
@@ -779,3 +756,4 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `body`, `is_read`, `creat
 (1, 3, 'Nhà tuyển dụng đã xem hồ sơ', 'CV_Senior_Java_NguyenVanMinh vừa được xem.', 0, '2025-05-19 14:33:00'),
 (2, 7, '3 ứng viên mới ứng tuyển', 'Có hồ sơ mới cho vị trí Senior Java Backend Engineer.', 0, '2025-11-20 08:00:00');
 
+SET FOREIGN_KEY_CHECKS = 1;
