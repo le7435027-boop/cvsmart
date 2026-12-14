@@ -3,7 +3,7 @@
 
 define('APP_NAME',          'CVSmart');
 
-define('APP_DEBUG',         true);   
+define('APP_DEBUG',         false);   
 
 // Tự nhận diện URL gốc: chạy được cả Laragon trong thư mục con và PHP built-in server.
 $cvsmartScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
@@ -29,11 +29,11 @@ define('PATH_CONTROLLER',       PATH_ROOT . 'controllers/');
 
 define('PATH_MODEL',            PATH_ROOT . 'models/');
 
-define('DB_HOST',     'localhost');
+define('DB_HOST',     'sql304.infinityfree.com');
 define('DB_PORT',     '3306');
-define('DB_USERNAME', 'root');
-define('DB_PASSWORD', '');
-define('DB_NAME',     'cvsmart');
+define('DB_USERNAME', 'if0_43669795');
+define('DB_PASSWORD', 'wheyywx0GX3PFXX');
+define('DB_NAME',     'if0_43669795_cvsmart');
 define('DB_OPTIONS', [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
