@@ -584,7 +584,7 @@ $fieldError = static function (string $key): string {
 
         <section class="cv-login-card" aria-label="Đăng nhập">
             <h2>Chào mừng trở lại!</h2>
-            <p class="cv-login-subtitle">Đăng nhập để tiếp tục quản lý và tạo CV tối ưu với AI</p>
+            <p class="cv-login-subtitle">Đăng nhập để tiếp tục quản lý và tạo CV tối ưu</p>
             <div class="cv-login-social" aria-label="Đăng nhập mạng xã hội">
                 <button class="google" type="button" disabled><b class="cv-login-google">G</b>Tiếp tục với Google</button>
                 <button type="button" disabled><b class="cv-login-linkedin">in</b>LinkedIn</button>
@@ -609,8 +609,8 @@ $fieldError = static function (string $key): string {
                 <div class="cv-login-options"><label class="cv-login-remember"><input type="checkbox" name="remember" value="1"> Ghi nhớ đăng nhập</label><span class="cv-login-forgot" title="Chức năng khôi phục mật khẩu chưa được tích hợp">Quên mật khẩu?</span></div>
                 <button class="cv-login-submit" type="submit">Đăng nhập ngay <span aria-hidden="true">➜</span></button>
             </form>
-            <p class="cv-login-register">Chưa có tài khoản CVSmart AI? <a href="<?= e($registerUrl) ?>">Đăng ký ngay miễn phí</a></p>
-            <p class="cv-login-terms">Việc tiếp tục đồng nghĩa với bạn chấp thuận Điều khoản dịch vụ và Chính sách bảo mật của CVSmart AI.</p>
+            <p class="cv-login-register">Chưa có tài khoản CVSmart? <a href="<?= e($registerUrl) ?>">Đăng ký ngay miễn phí</a></p>
+            <p class="cv-login-terms">Việc tiếp tục đồng nghĩa với bạn chấp thuận Điều khoản dịch vụ và Chính sách bảo mật của CVSmart.</p>
         </section>
     </div>
 </div>

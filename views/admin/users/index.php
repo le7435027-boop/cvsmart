@@ -46,7 +46,7 @@ $nf = fn($n) => number_format((int) $n, 0, ',', '.');
         <table id="ad-users-table">
             <tr>
                 <th class="cb" data-skip><input type="checkbox" data-check-all=".ad-user-cb" aria-label="Chọn tất cả"></th>
-                <th>Hồ sơ người dùng</th><th>Vai trò</th><th>Gói dịch vụ</th><th>Hạn mức AI</th><th>Ngày tạo &amp; đăng nhập cuối</th><th>Trạng thái</th><th data-skip>Thao tác</th>
+                <th>Hồ sơ người dùng</th><th>Vai trò</th><th>Gói dịch vụ</th><th>Hạn mức</th><th>Ngày tạo &amp; đăng nhập cuối</th><th>Trạng thái</th><th data-skip>Thao tác</th>
             </tr>
             <?php foreach ($result['data'] as $u): ?>
                 <?php

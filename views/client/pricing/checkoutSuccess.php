@@ -37,7 +37,7 @@ $methodLabels = [
     'bank_wire' => 'Chuyển khoản ngân hàng',
 ];
 
-$planName = (string) ($invoice['plan_name'] ?? $invoice['note'] ?? 'Gói dịch vụ CVSmart AI');
+$planName = (string) ($invoice['plan_name'] ?? $invoice['note'] ?? 'Gói dịch vụ CVSmart');
 $duration = max(0, (int) ($invoice['duration_months'] ?? 0));
 $durationLabel = $duration > 0
     ? ($duration >= 12 && $duration % 12 === 0
@@ -58,7 +58,7 @@ $role = (string) (auth()['role_code'] ?? '');
 $primaryUrl = $role === 'candidate'
     ? url('candidate/cvs/create')
     : ($role === 'recruiter' ? url('recruiter/dashboard') : url('billing'));
-$primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV với AI' : 'Đến trang tổng quan';
+$primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV' : 'Đến trang tổng quan';
 ?>
 <style>
     .checkout-success {
@@ -438,7 +438,7 @@ $primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV với AI' : 'Đ�
 <div class="col-12 checkout-success">
     <div class="cs-shell">
         <header class="cs-topbar">
-            <div class="cs-brand">✦ CVSmart<span>.AI</span> <small class="text-muted fw-normal">CAREER SUITE</small></div>
+            <div class="cs-brand">✦ CVSmart<span></span> <small class="text-muted fw-normal">CAREER SUITE</small></div>
             <nav class="cs-toplinks" aria-label="Điều hướng">
                 <a href="<?= $esc(url('billing')) ?>">Gói &amp; hoá đơn</a>
                 <a href="<?= $esc(url('pricing')) ?>">Bảng giá</a>
@@ -557,7 +557,7 @@ $primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV với AI' : 'Đ�
             </section>
 
             <aside class="cs-perks">
-                <span class="cs-tag">✦ CVSMART AI PRO</span>
+                <span class="cs-tag">✦ CVSMART PRO</span>
 
                 <h2>
                     <?= $isRefunded
@@ -603,7 +603,7 @@ $primaryLabel = $role === 'candidate' ? 'Bắt đầu tạo CV với AI' : 'Đ�
         </div>
 
         <footer class="cs-footer">
-            <span>© <?= date('Y') ?> CVSmart AI Technologies. Built for next-generation career growth.</span>
+            <span>© <?= date('Y') ?> CVSmart Technologies. Built for next-generation career growth.</span>
             <span class="cs-footer-links"><a href="#">Security &amp; Encryption</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></span>
         </footer>
     </div>

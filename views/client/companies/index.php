@@ -801,7 +801,7 @@ $companyInitial = static function ($name): string {
             <div class="companies-sidebar-bottom">
                 <div class="companies-help-card">
                     <strong>✨ Nâng cấp CVSmart</strong>
-                    <p>Mở khóa thêm công cụ AI và tối ưu hồ sơ nghề nghiệp của bạn.</p>
+                    <p>Mở khóa thêm công cụ và tối ưu hồ sơ nghề nghiệp của bạn.</p>
                     <a href="<?= $e($pricingUrl) ?>">Khám phá gói dịch vụ</a>
                 </div>
                 <a class="companies-side-link" href="<?= $e($homeUrl) ?>"><span class="companies-side-icon">←</span>Về trang chủ</a>

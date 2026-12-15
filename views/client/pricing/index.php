@@ -68,7 +68,7 @@ $proFeatures = [
     'PDF không watermark',
     'Tạo & sửa CV không giới hạn',
     'Chấm điểm & tối ưu từ khóa ATS',
-    'AI Chatbot tư vấn 24/7',
+    'Chatbot tư vấn 24/7',
 ];
 $recruiterFeatures = [
     '3 seats',
@@ -464,7 +464,7 @@ $recruiterCta = !$isLoggedIn ? url('login') : ($canBuyRecruiter && $recruiterPla
                     <div><strong>Chấm điểm &amp; tối ưu từ khóa ATS</strong><small>Phân tích CV và gợi ý cải thiện mức độ phù hợp.</small></div>
                 </div>
                 <div class="pr-feature"><span class="pr-feature-icon" aria-hidden="true">✧</span>
-                    <div><strong>AI Chatbot tư vấn 24/7</strong><small>Hỗ trợ giải đáp và định hướng hoàn thiện hồ sơ.</small></div>
+                    <div><strong>Chatbot tư vấn 24/7</strong><small>Hỗ trợ giải đáp và định hướng hoàn thiện hồ sơ.</small></div>
                 </div>
             </div>
         </section>

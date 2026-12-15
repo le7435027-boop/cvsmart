@@ -539,7 +539,7 @@ $vatIncluded = !empty($invoice['vat_included']);
             </div>
 
             <footer class="inv-footer">
-                <p class="inv-note">Cảm ơn bạn đã tin tưởng và sử dụng dịch vụ CVSmart AI.</p>
+                <p class="inv-note">Cảm ơn bạn đã tin tưởng và sử dụng dịch vụ CVSmart.</p>
                 <div class="inv-actions">
                     <button class="inv-btn secondary" type="button" onclick="window.print()" aria-label="In hóa đơn">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -91,7 +91,7 @@ $cdPct = $cdUsage['limit'] ? min(100, (int) round($cdUsage['count'] / max(1, $cd
             <form method="get" action="<?= e(BASE_URL) ?>" class="rc-search" role="search">
                 <input type="hidden" name="action" value="jobs">
                 <i class="bi bi-search"></i>
-                <input type="search" name="q" placeholder="Tìm việc: Java Backend, Marketing, AI Engineer…" aria-label="Tìm việc làm">
+                <input type="search" name="q" placeholder="Tìm việc: Java Backend, Marketing, Engineer…" aria-label="Tìm việc làm">
             </form>
             <div class="rc-top-right">
                 <span class="rc-pill"><i class="bi bi-patch-check"></i>&nbsp;<?= e(cd_tier_label($cdUsage['tier'])) ?></span>

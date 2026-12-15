@@ -1534,7 +1534,7 @@ if ($jobsEmbed) {
             </div>
 
             <footer class="job-footer">
-                <span>© <?= date('Y') ?> CVSmart AI Technologies. Built for next-generation career growth.</span>
+                <span>© <?= date('Y') ?> CVSmart Technologies. Built for next-generation career growth.</span>
                 <span class="job-footer-links">
                     <a href="#">Security &amp; Encryption</a>
                     <a href="#">Privacy Policy</a>

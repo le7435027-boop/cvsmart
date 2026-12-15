@@ -786,7 +786,7 @@ $loginUrl = url('login');
             </div>
         </div>
         <div class="cv-register-perks">
-            <div><strong>3×</strong><span>Audit AI</span></div>
+            <div><strong>3×</strong><span>Audit</span></div>
             <div class="perk-divider"></div>
             <div><strong>0đ</strong><span>ATS PDF Pro</span></div>
         </div>
@@ -795,7 +795,7 @@ $loginUrl = url('login');
     <div class="cv-register-grid">
         <section class="cv-register-card">
             <h1 class="cv-register-heading">Bắt đầu kiến tạo sự nghiệp</h1>
-            <p class="cv-register-subtitle">Hoàn thiện thông tin tài khoản để truy cập hệ thống sinh hồ sơ ứng tuyển tự động bằng AI.</p>
+            <p class="cv-register-subtitle">Hoàn thiện thông tin tài khoản để truy cập hệ thống sinh hồ sơ ứng tuyển tự động.</p>
 
             <?php if ($message = flash('error')): ?><div class="alert alert-danger py-2 small"><?= e($message) ?></div><?php endif; ?>
             <?php if ($message = flash('success')): ?><div class="alert alert-success py-2 small"><?= e($message) ?></div><?php endif; ?>
@@ -808,7 +808,7 @@ $loginUrl = url('login');
 
             <form action="<?= e($registerUrl) ?>" method="post" id="cvRegisterForm" novalidate>
             <?= csrf_field() ?>    
-            <label class="cv-register-label">Bạn tham gia CVSmart AI với tư cách: <em>*</em></label>
+            <label class="cv-register-label">Bạn tham gia CVSmart với tư cách: <em>*</em></label>
                 <div class="cv-register-role">
                     <label class="cv-register-role-option"><input type="radio" name="role" value="candidate" <?= $role === 'candidate' ? 'checked' : '' ?>><span><strong>Tôi là Ứng viên</strong><small>Tìm việc &amp; Tạo CV tối ưu điểm ATS</small></span></label>
                     <label class="cv-register-role-option"><input type="radio" name="role" value="recruiter" <?= $role === 'recruiter' ? 'checked' : '' ?>><span><strong>Tôi là Nhà tuyển dụng</strong><small>Đăng tin &amp; Lọc hồ sơ ATS thông minh</small></span></label>
@@ -867,7 +867,7 @@ $loginUrl = url('login');
                     <?= $fieldError('password_confirmation') ?>
                 </div>
 
-                <label class="cv-register-check"><input type="checkbox" name="terms_accepted" value="1" required <?= $checked('terms_accepted') ?>><span>Tôi đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư của CVSmart AI. <em style="color:#e13b55">*</em></span></label>
+                <label class="cv-register-check"><input type="checkbox" name="terms_accepted" value="1" required <?= $checked('terms_accepted') ?>><span>Tôi đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư của CVSmart. <em style="color:#e13b55">*</em></span></label>
                 <?php if ($message = errors('terms_accepted')): ?><div class="cv-register-error"><?= e($message) ?></div><?php endif; ?>
                 <label class="cv-register-check"><input type="checkbox" name="marketing_opt_in" value="1" <?= $checked('marketing_opt_in', true) ?>><span>Nhận thông báo việc làm phù hợp và mẹo phỏng vấn hàng tuần qua email cá nhân.</span></label>
 
@@ -901,7 +901,7 @@ $loginUrl = url('login');
             </section>
             <section class="cv-register-review">
                 <div class="cv-register-rating">★★★★★ <strong>4.9/5 từ 20,000+ ứng viên</strong></div>
-                <p class="cv-register-quote">“Nhờ 3 lượt phân tích CV miễn phí lúc mới đăng ký, tôi phát hiện ra hồ sơ cũ của mình bị chấm 35 điểm do lỗi font bảng biểu. Sau khi sửa theo gợi ý AI, tôi nhận được 2 lời mời phỏng vấn chỉ sau 1 tuần!”</p>
+                <p class="cv-register-quote">“Nhờ 3 lượt phân tích CV miễn phí lúc mới đăng ký, tôi phát hiện ra hồ sơ cũ của mình bị chấm 35 điểm do lỗi font bảng biểu. Sau khi sửa theo gợi ý, tôi nhận được 2 lời mời phỏng vấn chỉ sau 1 tuần!”</p>
                 <div class="cv-register-reviewer"><span class="cv-register-avatar">👩🏻</span><span><strong>Hoàng Thùy Linh</strong>Product Manager tại Tech Corp</span></div>
             </section>
         </aside>

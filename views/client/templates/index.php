@@ -940,13 +940,13 @@ $formatUsage = static function ($count): string {
         <div class="cv-wrap cv-header-inner">
             <a class="cv-brand" href="<?= $h(url('')) ?>">
                 <span class="cv-brand-mark">✦</span>
-                <span><b>CVSmart <span>AI</span></b><small>Guest Workspace</small></span>
+                <span><b>CVSmart</b><small>Guest Workspace</small></span>
             </a>
             <nav class="cv-nav">
                 <a href="<?= $h(url('')) ?>">Trang chủ</a>
                 <a href="<?= $h(url('templates')) ?>">Mẫu CV nổi bật</a>
-                <a href="<?= $h(url('register')) ?>">Tạo thử CV với AI</a>
-                <a href="<?= $h(url('jobs')) ?>">Tính năng AI</a>
+                <a href="<?= $h(url('register')) ?>">Tạo thử CV</a>
+                <a href="<?= $h(url('jobs')) ?>">Tính năng</a>
                 <a href="<?= $h(url('pricing')) ?>">Bảng giá</a>
             </nav>
             <div class="cv-header-actions">
@@ -987,7 +987,7 @@ $formatUsage = static function ($count): string {
                     <div><b>99.8%</b><small>Tương thích ATS thế giới</small></div>
                 </div>
                 <div class="cv-stat"><span class="cv-stat-icon">ϟ</span>
-                    <div><b>3 phút</b><small>Hoàn thiện cùng AI Copilot</small></div>
+                    <div><b>3 phút</b><small>Hoàn thiện cùng Copilot</small></div>
                 </div>
                 <div class="cv-stat"><span class="cv-stat-icon">♙</span>
                     <div><b>100% Free</b><small>Dành cho khách trải nghiệm</small></div>
@@ -1111,7 +1111,7 @@ $formatUsage = static function ($count): string {
         <div class="cv-wrap">
             <div class="cv-ats-heading">
                 <span class="cv-eyebrow">✧ KHOA HỌC TUYỂN DỤNG & CÔNG NGHỆ ATS</span>
-                <h2>Vì sao 98% mẫu CVSmart AI vượt qua vòng quét tự động?</h2>
+                <h2>Vì sao 98% mẫu CVSmart vượt qua vòng quét tự động?</h2>
                 <p>Các hệ thống ATS (Applicant Tracking Systems như Taleo, Workday, Greenhouse) thường loại bỏ hơn 75% CV trước khi đến mắt nhà tuyển dụng do lỗi định dạng và bố cục.</p>
             </div>
             <div class="cv-compare">
@@ -1128,7 +1128,7 @@ $formatUsage = static function ($count): string {
                     </div>
                 </div>
                 <div class="cv-compare-card good">
-                    <div class="cv-compare-title">✓ Mẫu CV CVSmart AI (Chuẩn Harvard ATS) <span>Tỷ lệ qua ATS: 98%</span></div>
+                    <div class="cv-compare-title">✓ Mẫu CV CVSmart (Chuẩn Harvard ATS) <span>Tỷ lệ qua ATS: 98%</span></div>
                     <div class="cv-compare-item"><b>▤ Cấu trúc phân luồng tuyển tính rõ ràng</b>
                         <p>Tiêu đề mục chuẩn quốc tế (Work Experience, Education, Technical Skills), parser quét trích xuất đúng 100% trường dữ liệu.</p>
                     </div>
@@ -1136,7 +1136,7 @@ $formatUsage = static function ($count): string {
                         <p>Tích hợp từ khóa chuyên ngành chuẩn vị trí, tự động đồng bộ Job Description (JD) mà nhà tuyển dụng đăng tải.</p>
                     </div>
                     <div class="cv-compare-item"><b>✧ Định lượng thành tựu theo nguyên tắc STAR & Google XYZ</b>
-                        <p>AI tự động gợi ý viết lại từng gạch đầu dòng với số liệu tăng trưởng, thời gian tiết kiệm và ngân sách quản lý.</p>
+                        <p>Tự động gợi ý viết lại từng gạch đầu dòng với số liệu tăng trưởng, thời gian tiết kiệm và ngân sách quản lý.</p>
                     </div>
                 </div>
             </div>
@@ -1148,8 +1148,8 @@ $formatUsage = static function ($count): string {
         <section class="cv-cta">
             <div>
                 <span class="cv-pill" style="background:#ffffff20;border-color:#ffffff35;color:#fff">ϟ Chế độ trải nghiệm thử (No Signup Required)</span>
-                <h2>Tìm thấy mẫu ưng ý? Hãy để AI CV giúp bạn ghi điểm trong 3 phút!</h2>
-                <p>Chỉ cần cung cấp vị trí ứng tuyển, AI sẽ tự động phân tích và tạo nội dung chuẩn định dạng Harvard ATS. Tải bản nháp PDF hoàn toàn miễn phí.</p>
+                <h2>Tìm thấy mẫu ưng ý? Hãy để CV giúp bạn ghi điểm trong 3 phút!</h2>
+                <p>Chỉ cần cung cấp vị trí ứng tuyển, Hệ thống sẽ tự động phân tích và tạo nội dung chuẩn định dạng Harvard ATS. Tải bản nháp PDF hoàn toàn miễn phí.</p>
             </div>
             <div class="cv-cta-actions">
                 <a class="cv-button" href="<?= $h($registerUrl) ?>">✧ Tạo thử CV với mẫu ngay</a>
@@ -1162,12 +1162,12 @@ $formatUsage = static function ($count): string {
         <div class="cv-wrap">
             <div class="cv-footer-grid">
                 <div>
-                    <a class="cv-brand" href="<?= $h(url('')) ?>"><span class="cv-brand-mark">✦</span><span><b>CVSmart <span>AI</span></b></span></a>
+                    <a class="cv-brand" href="<?= $h(url('')) ?>"><span class="cv-brand-mark">✦</span><span><b>CVSmart</b></span></a>
                     <p class="mt-3">Nền tảng kiến tạo và tối ưu hóa hồ sơ sự nghiệp thế hệ mới ứng dụng Trí Tuệ Nhân Tạo. Giúp ứng viên chinh phục nhà tuyển dụng với bộ chuẩn xuất Harvard ATS quốc tế.</p>
                     <p>⚙ Bảo chứng chuẩn ATS tương thích 99.8% hệ thống tuyển dụng.</p>
                 </div>
                 <div>
-                    <h4>Khám phá & Trải nghiệm</h4><a href="<?= $h(url('templates')) ?>">Mẫu CV Harvard ATS</a><a href="<?= $h(url('register')) ?>">Tạo CV thử nghiệm</a><a href="<?= $h(url('jobs')) ?>">Công cụ chấm điểm AI</a><a href="<?= $h(url('pricing')) ?>">Gói nâng cấp Pro</a>
+                    <h4>Khám phá & Trải nghiệm</h4><a href="<?= $h(url('templates')) ?>">Mẫu CV Harvard ATS</a><a href="<?= $h(url('register')) ?>">Tạo CV thử nghiệm</a><a href="<?= $h(url('jobs')) ?>">Công cụ chấm điểm</a><a href="<?= $h(url('pricing')) ?>">Gói nâng cấp Pro</a>
                 </div>
                 <div>
                     <h4>Hỗ trợ & Hướng dẫn</h4><a href="<?= $h(url('')) ?>">Trung tâm trợ giúp 24/7</a><a href="<?= $h(url('')) ?>">Cẩm nang viết CV chuẩn</a><a href="<?= $h(url('')) ?>">Kiểm tra tương thích ATS</a><a href="<?= $h(url('')) ?>">Liên hệ tư vấn viên</a>
@@ -1176,7 +1176,7 @@ $formatUsage = static function ($count): string {
                     <h4>Pháp lý & Minh bạch</h4><a href="<?= $h(url('')) ?>">Chính sách bảo mật</a><a href="<?= $h(url('')) ?>">Điều khoản sử dụng</a><a href="<?= $h(url('')) ?>">Bảo mật dữ liệu ứng viên</a><a href="<?= $h(url('')) ?>">Tiêu chuẩn định dạng</a>
                 </div>
             </div>
-            <div class="cv-footer-bottom"><span>© 2025 CVSmart AI Inc. Bản quyền được bảo hộ toàn cầu. Chuẩn xuất khẩu hồ sơ Harvard ATS tối ưu.</span><span>◉ Chứng nhận an toàn SSL &nbsp; · &nbsp; Chế độ Khách (Guest Session Active)</span></div>
+            <div class="cv-footer-bottom"><span>© 2025 CVSmart Inc. Bản quyền được bảo hộ toàn cầu. Chuẩn xuất khẩu hồ sơ Harvard ATS tối ưu.</span><span>◉ Chứng nhận an toàn SSL &nbsp; · &nbsp; Chế độ Khách (Guest Session Active)</span></div>
         </div>
     </footer>
 </div>

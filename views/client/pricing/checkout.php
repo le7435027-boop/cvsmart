@@ -591,7 +591,7 @@ $methodLabels = [
             <span>Mẫu CV chuyên nghiệp, hiện đại</span>
             <span>Chấm điểm và tối ưu hồ sơ ATS</span>
             <span>Xuất PDF chất lượng cao</span>
-            <span>AI hỗ trợ tư vấn 24/7</span>
+            <span>Hỗ trợ tư vấn 24/7</span>
             <span>Gợi ý Cover Letter chuẩn ngành</span>
         </div>
     </section>
@@ -627,7 +627,7 @@ $methodLabels = [
                         </div>
                         <div class="ck-bank-info">
                             <div class="ck-info-row"><small>Ngân hàng thụ hưởng</small><strong>Thông tin ngân hàng sẽ hiển thị tại bước xác nhận</strong></div>
-                            <div class="ck-info-row"><small>Chủ tài khoản</small><strong>CVSmart AI</strong></div>
+                            <div class="ck-info-row"><small>Chủ tài khoản</small><strong>CVSmart</strong></div>
                             <div class="ck-info-row"><small>Số tài khoản</small><strong>Được cung cấp bởi cổng thanh toán</strong></div>
                             <div class="ck-info-row"><small>Nội dung chuyển khoản (Bắt buộc)</small><strong>CVSMART <?= $esc(strtoupper((string) ($plan['code'] ?? 'PRO'))) ?> #<?= (int) ($plan['id'] ?? 0) ?></strong></div>
                         </div>
@@ -677,7 +677,7 @@ $methodLabels = [
             </aside>
         </div>
     </form>
-    <footer class="ck-footer"><span>© <?= date('Y') ?> CVSmart AI Technologies. Built for next-generation career growth.</span><span><a href="#">Security &amp; Encryption</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></span></footer>
+    <footer class="ck-footer"><span>© <?= date('Y') ?> CVSmart Technologies. Built for next-generation career growth.</span><span><a href="#">Security &amp; Encryption</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></span></footer>
 </div>
 
 <script>

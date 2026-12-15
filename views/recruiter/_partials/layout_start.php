@@ -68,7 +68,7 @@ $rcPageTitle = $rcTitle ?? ($title ?? $rcCrumb);
             <form method="get" action="<?= e(BASE_URL) ?>" class="rc-search" role="search">
                 <input type="hidden" name="action" value="recruiter/candidates">
                 <i class="bi bi-search"></i>
-                <input type="search" name="q" placeholder="Tìm ứng viên Java, AI Engineer, Marketing…" aria-label="Tìm ứng viên">
+                <input type="search" name="q" placeholder="Tìm ứng viên Java, Engineer, Marketing…" aria-label="Tìm ứng viên">
             </form>
             <div class="rc-top-right">
                 <span class="rc-pill"><i class="bi bi-dot"></i> Talent Suite</span>
