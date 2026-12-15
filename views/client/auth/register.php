@@ -807,7 +807,8 @@ $loginUrl = url('login');
             <div class="cv-register-divider">HOẶC ĐĂNG KÝ BẰNG THÔNG TIN EMAIL</div>
 
             <form action="<?= e($registerUrl) ?>" method="post" id="cvRegisterForm" novalidate>
-                <label class="cv-register-label">Bạn tham gia CVSmart AI với tư cách: <em>*</em></label>
+            <?= csrf_field() ?>    
+            <label class="cv-register-label">Bạn tham gia CVSmart AI với tư cách: <em>*</em></label>
                 <div class="cv-register-role">
                     <label class="cv-register-role-option"><input type="radio" name="role" value="candidate" <?= $role === 'candidate' ? 'checked' : '' ?>><span><strong>Tôi là Ứng viên</strong><small>Tìm việc &amp; Tạo CV tối ưu điểm ATS</small></span></label>
                     <label class="cv-register-role-option"><input type="radio" name="role" value="recruiter" <?= $role === 'recruiter' ? 'checked' : '' ?>><span><strong>Tôi là Nhà tuyển dụng</strong><small>Đăng tin &amp; Lọc hồ sơ ATS thông minh</small></span></label>

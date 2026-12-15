@@ -55,6 +55,14 @@ class AuthController extends Controller
         }
 
         session_regenerate_id(true);
+        $_SESSION['remember']    = !empty($_POST['remember']);
+        $_SESSION['last_active'] = time();
+        if ($_SESSION['remember']) {   // tích "Ghi nhớ": cookie phiên sống 30 ngày
+            setcookie(session_name(), session_id(), [
+                'expires' => time() + REMEMBER_DAYS * 86400, 'path' => '/',
+                'httponly' => true, 'samesite' => 'Lax',
+            ]);
+        }
         $_SESSION['user'] = [
             'id'         => (int) $user['id'],
             'user_code'  => $user['user_code'],

@@ -3,7 +3,10 @@
 
 define('APP_NAME',          'CVSmart');
 
-define('APP_DEBUG',         false);   
+define('APP_DEBUG',         false);
+
+define('REMEMBER_DAYS',      30);     // số ngày giữ đăng nhập khi tích "Ghi nhớ"
+define('IDLE_TIMEOUT',       300);    // giây không hoạt động thì tự đăng xuất (khi không tích)   
 
 // Tự nhận diện URL gốc: chạy được cả Laragon trong thư mục con và PHP built-in server.
 $cvsmartScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';

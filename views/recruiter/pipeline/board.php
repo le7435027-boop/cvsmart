@@ -3,6 +3,7 @@
  * View: recruiter/pipeline/board
  * Dữ liệu từ controller: $job (tin đang xem), $stages (mỗi giai đoạn kèm 'applications')
  */
+require_once dirname(__DIR__) . '/_partials/helpers.php';
 $job    = $job ?? [];
 $stages = $stages ?? [];
 

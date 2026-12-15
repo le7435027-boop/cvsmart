@@ -1,10 +1,18 @@
 <?php
 
+require_once './configs/env.php';
+require_once './configs/helper.php';
+
+ini_set('session.gc_maxlifetime', (string) (REMEMBER_DAYS * 86400));
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
-require_once './configs/env.php';
-require_once './configs/helper.php';
+// Không tích "Ghi nhớ đăng nhập": hết phiên sau IDLE_TIMEOUT giây không hoạt động
+if (isset($_SESSION['user']) && empty($_SESSION['remember'])
+    && time() - ($_SESSION['last_active'] ?? 0) > IDLE_TIMEOUT) {
+    unset($_SESSION['user']);
+}
+$_SESSION['last_active'] = time();
 
 // Lỗi không bắt được: ghi log, chỉ hiện chi tiết khi APP_DEBUG = true
 set_exception_handler(function (Throwable $e) {
