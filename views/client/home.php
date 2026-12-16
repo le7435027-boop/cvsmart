@@ -44,6 +44,14 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
         margin: 0
     }
 
+    /* Khi đã đăng nhập: ẩn các thành phần chỉ dành cho khách */
+    body.is-authenticated .guest-home .guest-actions,
+    body.is-authenticated .guest-home .guest-notice,
+    body.is-authenticated .guest-home a[href*="action=login"],
+    body.is-authenticated .guest-home a[href*="action=register"] {
+        display: none !important;
+    }
+
     .guest-home {
         --g-purple: #3926db;
         --g-violet: #772be8;
@@ -2701,8 +2709,10 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
                 <a href="#guest-footer">Tài nguyên hướng dẫn</a>
             </nav>
             <div class="guest-actions">
-                <a class="guest-btn guest-btn-ghost" href="<?= e($loginUrl) ?>">Đăng nhập</a>
-                <a class="guest-btn guest-btn-primary" href="<?= e($registerUrl) ?>">✦ Dùng thử miễn phí</a>
+                <?php if (!auth()): ?>
+                    <a class="guest-btn guest-btn-ghost" href="<?= e($loginUrl) ?>">Đăng nhập</a>
+                    <a class="guest-btn guest-btn-primary" href="<?= e($registerUrl) ?>">✦ Dùng thử miễn phí</a>
+                <?php endif; ?>
                 <a class="guest-btn guest-icon-btn" href="<?= e($loginUrl) ?>" aria-label="Tài khoản">♙</a>
             </div>
         </div>
