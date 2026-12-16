@@ -1,0 +1,21 @@
+{
+  "name": "CVSmart AI",
+  "short_name": "CVSmart",
+  "description": "Nền tảng tạo CV chuyên nghiệp và tìm việc thông minh.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f7ff",
+  "theme_color": "#4434e5",
+  "icons": [
+    {
+      "src": "images/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
