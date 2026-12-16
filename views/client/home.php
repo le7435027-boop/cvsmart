@@ -2718,18 +2718,25 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
         </div>
     </header>
 
+                <?php if (!auth()): ?>
     <div class="guest-notice">
         <div class="guest-wrap guest-notice-inner">
             <div class="guest-notice-copy">ⓘ Bạn đang duyệt với tư cách Khách. Hãy đăng nhập để lưu trữ không giới hạn và xuất bản CV chuẩn ATS không có watermark.</div>
             <div class="guest-notice-actions"><a href="<?= e($loginUrl) ?>">Thử ngay 1 phút</a><a href="<?= e($registerUrl) ?>">Đăng ký ngay →</a></div>
         </div>
     </div>
+                    <?php endif; ?>
+
 
     <section class="guest-hero" id="guest-demo">
         <div class="guest-wrap">
             <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap">
                 <div>
+                                    <?php if (!auth()): ?>
+
                     <span class="guest-kicker">♧ CHẾ ĐỘ THỬ NGHIỆM GUEST SANDBOX</span>
+                                    <?php endif; ?>
+
                     <h1 class="guest-hero-title">Thử nghiệm Phân tích CV chuẩn ATS</h1>
                     <p class="guest-hero-sub">Trải nghiệm thuật toán phân tích độ tương thích và quyết định dạng lỗi hồ sơ tức thì mà không cần cài đặt hay nhập thẻ tín dụng.</p>
                 </div>
@@ -2797,10 +2804,15 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
                                 <p>Tối ưu định dạng Font chữ ATS. Hồ sơ dùng font sans-serif đọc được. Tuy nhiên, nên điều chỉnh độ giãn dòng từ 1.15 lên 1.3 và chuẩn hóa định dạng heading trước ATS đọc nhóm mục.</p>
                             </div>
                         </div>
+                                        <?php if (!auth()): ?>
+
                         <div class="guest-locked-list">
                             <div class="guest-locked"><span>♙ Đề xuất chiến lược nâng cao & Tối ưu từ khóa JD</span><b>Đăng ký để mở khóa</b></div>
                         </div>
+                        
                         <div class="guest-result-footer"><span>Đăng ký tài khoản miễn phí để nhận báo cáo chi tiết 5 trang và tải về PDF.</span><a class="guest-btn guest-btn-primary" href="<?= e($registerUrl) ?>">Đăng ký xem toàn bộ kết quả</a></div>
+                        <?php endif; ?>
+
                     </div>
                 </section>
             </div>
@@ -2867,7 +2879,12 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
         <div class="guest-wrap">
             <div class="guest-pricing-head"><span class="guest-kicker">✦ QUYỀN LỢI MINH BẠCH</span>
                 <h2 class="guest-section-title">So sánh quyền lợi giữa các cấp độ tài khoản</h2>
+                                <?php if (!auth()): ?>
+
+                
                 <p>Bạn đang sử dụng quyền Khách vãng lai. Chỉ cần tạo tài khoản thành viên miễn phí để mở khóa gần như toàn bộ tính năng chủ chốt.</p>
+                            <?php endif; ?>
+
             </div>
             <div class="guest-price-table-wrap">
                 <table class="guest-price-table">
@@ -2925,6 +2942,8 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
         </div>
     </section>
 
+                    <?php if (!auth()): ?>
+
     <section class="guest-cta">
         <div class="guest-wrap">
             <div class="guest-cta-box">
@@ -2936,6 +2955,8 @@ if (!$displayTemplates) $displayTemplates = $sampleTemplates;
             </div>
         </div>
     </section>
+                    <?php endif; ?>
+
 
     <footer class="guest-footer" id="guest-footer">
         <div class="guest-wrap">
